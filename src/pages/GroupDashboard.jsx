@@ -258,6 +258,7 @@ const GroupDashboard = () => {
             participants={participants}
             groupId={groupId}
             expenses={expenses}
+            currency={group.currency}
           />
         )}
       </main>

@@ -8,7 +8,7 @@ import { db } from '../../firebase';
 import { doc, deleteDoc } from 'firebase/firestore';
 import { showToast } from '../../utils/toast';
 
-const ParticipantList = ({ participants, groupId, expenses }) => {
+const ParticipantList = ({ participants, groupId, expenses, currency }) => {
   const [showAddModal, setShowAddModal] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
 
@@ -74,7 +74,7 @@ const ParticipantList = ({ participants, groupId, expenses }) => {
                   <div className="mt-2 text-sm">
                     <span className="text-gray-600">Total dépensé : </span>
                     <span className="font-mono font-semibold text-gray-900">
-                      {totalPaid.toFixed(2)} €
+                      {formatCurrency(totalPaid, currency)}
                     </span>
                   </div>
                 </div>

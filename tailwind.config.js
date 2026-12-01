@@ -7,6 +7,7 @@ export default {
     "./alternative-tricount.html",
     "./alternative-splitwise.html",
     "./comparatif-applications-partage-depenses.html",
+    "./en/**/*.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {

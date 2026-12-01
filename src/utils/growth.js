@@ -4,6 +4,10 @@
 export const createGroupUrl = (source) =>
   `/?creer=1&utm_source=equiflow&utm_medium=${encodeURIComponent(source)}`;
 
+// Version anglaise : page d'accueil /en/ avec ?create=1
+export const createGroupUrlEn = (source) =>
+  `/en/?create=1&utm_source=equiflow&utm_medium=${encodeURIComponent(source)}`;
+
 export const SITE_URL = 'https://equiflow.fr';
 
 const DISMISS_KEY = 'equiflow_banner_dismissed';

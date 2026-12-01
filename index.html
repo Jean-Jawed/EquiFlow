@@ -6,6 +6,9 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="canonical" href="https://equiflow.fr/" />
+  <link rel="alternate" hreflang="fr" href="https://equiflow.fr/" />
+  <link rel="alternate" hreflang="en" href="https://equiflow.fr/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://equiflow.fr/" />
 
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#3B82F6" />
@@ -65,6 +68,8 @@
 
 <body>
   <div class="min-h-screen flex flex-col">
+
+    <a href="/en/" hreflang="en" lang="en" class="absolute top-4 right-4 z-10 text-sm text-gray-500 hover:text-primary bg-white/70 rounded-full px-3 py-1 shadow-sm">🇬🇧 English</a>
 
     <main class="flex-1 flex items-center justify-center px-4 bg-gradient-to-br from-blue-50 to-indigo-50">
       <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-12">
@@ -130,12 +135,13 @@
           © EquiFlow 2025, Website by
           <a href="https://virgule-studio.fr" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-medium">Virgule-Studio Marseille</a>
         </div>
-        <nav class="flex gap-6">
+        <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
           <a href="/" class="hover:text-primary transition-colors">Accueil</a>
           <a href="/alternative-tricount" class="hover:text-primary transition-colors">Alternative à Tricount</a>
           <a href="/comparatif-applications-partage-depenses" class="hover:text-primary transition-colors">Comparatif</a>
           <a href="/application" class="hover:text-primary transition-colors">Applications mobiles</a>
           <a href="/confidentialite" class="hover:text-primary transition-colors">Confidentialité</a>
+          <a href="/en/" hreflang="en" lang="en" class="hover:text-primary transition-colors">🇬🇧 English</a>
         </nav>
       </div>
     </footer>

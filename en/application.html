@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://equiflow.fr/en/application" />
+  <link rel="alternate" hreflang="fr" href="https://equiflow.fr/application" />
+  <link rel="alternate" hreflang="en" href="https://equiflow.fr/en/application" />
+  <link rel="alternate" hreflang="x-default" href="https://equiflow.fr/application" />
+
+  <title>Install EquiFlow – Installable expense-splitting app, coming soon to app stores</title>
+  <meta name="description" content="Install EquiFlow straight from your browser, just like a native app. Coming soon to Google Play and the App Store too." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://equiflow.fr/en/application" />
+  <meta property="og:title" content="Install EquiFlow – Installable expense-splitting app, coming soon to app stores" />
+  <meta property="og:description" content="Install EquiFlow straight from your browser, just like a native app. Coming soon to Google Play and the App Store too." />
+  <meta property="og:image" content="https://equiflow.fr/logo_equiflow.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Install EquiFlow – Installable expense-splitting app, coming soon to app stores" />
+  <meta name="twitter:description" content="Install EquiFlow straight from your browser, just like a native app. Coming soon to Google Play and the App Store too." />
+  <meta name="twitter:image" content="https://equiflow.fr/logo_equiflow.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="/src/styles/global.css" />
+
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#3B82F6" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+</head>
+
+<body>
+  <div class="min-h-screen flex flex-col bg-gray-50">
+
+    <header class="bg-white shadow-sm sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 py-4">
+        <a href="/en/" title="Back to home" class="inline-block transition-transform hover:scale-105">
+          <img src="/logo_equiflow.jpg" alt="EquiFlow Logo" class="w-12 h-12 rounded-xl shadow-sm border border-gray-100" />
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-12 md:py-20 flex flex-col-reverse md:flex-row items-center gap-12">
+
+      <section class="flex-1 space-y-6 text-center md:text-left">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+          Install <span class="text-primary">EquiFlow</span> today
+        </h1>
+        <p class="text-xl text-gray-600">
+          Add EquiFlow to your home screen straight from your browser: its own icon, full-screen launch, just like a native app.
+        </p>
+        <ul class="text-left max-w-sm mx-auto md:mx-0 space-y-4 text-gray-700">
+          <li class="flex items-center gap-3">
+            <span class="text-green-500 text-xl">✓</span>
+            Completely free, no ads
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="text-green-500 text-xl">✓</span>
+            No sign-up required
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="text-green-500 text-xl">✓</span>
+            Works offline too
+          </li>
+        </ul>
+
+        <div class="pt-2">
+          <div id="install-cta" class="relative inline-block" style="display:none">
+            <button id="btn-install" class="btn-3d-primary px-10">
+              📲 Install the app
+            </button>
+            <div id="install-ios-tip" class="absolute left-0 top-full mt-1 w-64 bg-white rounded-xl shadow-lg border border-gray-100 p-4 z-50 text-sm text-gray-700 text-left" style="display:none">
+              Tap <strong>Share</strong>, then <strong>“Add to Home Screen”</strong> to install EquiFlow.
+            </div>
+          </div>
+          <p id="install-installed" class="text-green-600 font-medium" style="display:none">✓ EquiFlow is already installed on this device</p>
+          <p id="install-unsupported" class="text-gray-500 text-sm" style="display:none">This browser does not support installing apps. Try Chrome, Edge, or Safari on mobile.</p>
+        </div>
+
+        <div class="pt-10 border-t border-gray-200">
+          <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-4">Coming soon to app stores</p>
+          <div class="flex items-center justify-center md:justify-start gap-4">
+            <span class="inline-flex items-center gap-2 h-11 px-4 rounded-lg bg-gray-900 text-white text-sm font-medium">▶ Google Play</span>
+            <span class="inline-flex items-center gap-2 h-11 px-4 rounded-lg bg-gray-900 text-white text-sm font-medium">App Store</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex-1 flex justify-center">
+        <div class="relative">
+          <div class="absolute inset-0 bg-gradient-to-tr from-blue-100 to-indigo-50 rounded-full blur-3xl opacity-70"></div>
+          <img
+            src="/photo.jpeg"
+            alt="EquiFlow app on a smartphone"
+            class="relative z-10 w-full max-w-sm md:max-w-md rounded-3xl shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500"
+          />
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="py-8 border-t border-gray-200 mt-12 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 w-full flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+        <div>
+          © EquiFlow 2025, Website by
+          <a href="https://virgule-studio.fr" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-medium">Virgule-Studio Marseille</a>
+        </div>
+        <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <a href="/en/" class="hover:text-primary transition-colors">Home</a>
+          <a href="/en/tricount-alternative" class="hover:text-primary transition-colors">Tricount alternative</a>
+          <a href="/en/splitwise-alternative" class="hover:text-primary transition-colors">Splitwise alternative</a>
+          <a href="/en/expense-sharing-apps-compared" class="hover:text-primary transition-colors">Comparison</a>
+          <a href="/en/application" class="hover:text-primary transition-colors">Mobile apps</a>
+          <a href="/en/privacy" class="hover:text-primary transition-colors">Privacy</a>
+          <a href="/application" hreflang="fr" lang="fr" class="hover:text-primary transition-colors">🇫🇷 Français</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script type="module">
+    import { registerServiceWorker, getInstallState, promptInstall } from '/src/utils/pwaInstall.js';
+
+    registerServiceWorker();
+
+    function renderInstallState() {
+      const state = getInstallState();
+      document.getElementById('install-cta').style.display = state === 'available' || state === 'ios' ? 'inline-block' : 'none';
+      document.getElementById('install-installed').style.display = state === 'installed' ? 'block' : 'none';
+      document.getElementById('install-unsupported').style.display = state === 'unsupported' ? 'block' : 'none';
+    }
+
+    document.getElementById('btn-install').addEventListener('click', () => {
+      const state = getInstallState();
+      if (state === 'available') {
+        promptInstall().then(renderInstallState);
+      } else if (state === 'ios') {
+        const tip = document.getElementById('install-ios-tip');
+        tip.style.display = tip.style.display === 'none' ? 'block' : 'none';
+      }
+    });
+
+    window.addEventListener('beforeinstallprompt', renderInstallState);
+    window.addEventListener('appinstalled', renderInstallState);
+    renderInstallState();
+  </script>
+
+  <script
+    src="https://websites-monitoring.vercel.app/tracking.js?siteId=equiflow&key=1e76b115b57129b0524f1da0ae6259be"></script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+
+</html>

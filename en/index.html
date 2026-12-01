@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://equiflow.fr/en/" />
+  <link rel="alternate" hreflang="fr" href="https://equiflow.fr/" />
+  <link rel="alternate" hreflang="en" href="https://equiflow.fr/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://equiflow.fr/" />
+
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#3B82F6" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+
+  <title>EquiFlow – Free Splitwise &amp; Tricount alternative to split group expenses</title>
+  <meta name="description" content="Split group expenses the easy way. EquiFlow is a free, unlimited alternative to Splitwise and Tricount: no sign-up, no daily limits, no ads, on any device." />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://equiflow.fr/en/" />
+  <meta property="og:title" content="EquiFlow – Free Splitwise &amp; Tricount alternative to split group expenses" />
+  <meta property="og:description" content="Split group expenses the easy way. Free, unlimited, no sign-up." />
+  <meta property="og:image" content="https://equiflow.fr/logo_equiflow.jpg" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:site_name" content="EquiFlow" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="EquiFlow – Free Splitwise &amp; Tricount alternative" />
+  <meta name="twitter:description" content="Split group expenses the easy way. Free, unlimited, no sign-up." />
+  <meta name="twitter:image" content="https://equiflow.fr/logo_equiflow.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "EquiFlow",
+    "url": "https://equiflow.fr/en/",
+    "description": "Free, unlimited alternative to Splitwise and Tricount for splitting group expenses.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web, Android",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "creator": {
+      "@type": "Organization",
+      "name": "Virgule-Studio Marseille",
+      "url": "https://virgule-studio.fr"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="/src/styles/global.css" />
+</head>
+
+<body>
+  <div class="min-h-screen flex flex-col">
+
+    <a href="/" hreflang="fr" lang="fr" class="absolute top-4 right-4 z-10 text-sm text-gray-500 hover:text-primary bg-white/70 rounded-full px-3 py-1 shadow-sm">🇫🇷 Français</a>
+
+    <main class="flex-1 flex items-center justify-center px-4 bg-gradient-to-br from-blue-50 to-indigo-50">
+      <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-12">
+
+        <section class="text-center lg:text-left space-y-8">
+          <div class="space-y-4">
+            <img
+              src="/logo_equiflow.jpg"
+              alt="EquiFlow Logo"
+              class="h-24 mx-auto lg:mx-0 rounded-2xl shadow-lg"
+            />
+            <h1 class="text-6xl font-bold text-gray-900">EquiFlow</h1>
+            <p class="text-xl text-indigo-600 font-medium">The Splitwise &amp; Tricount alternative: completely free and unlimited</p>
+            <p class="text-2xl text-gray-600">Split group expenses the easy way</p>
+          </div>
+
+          <div class="space-y-4">
+            <button id="btn-create" class="btn-3d-primary w-full lg:w-auto px-12">
+              Create a group
+            </button>
+            <button id="btn-join" class="btn-3d-secondary w-full lg:w-auto px-12 lg:ml-4">
+              Join a group
+            </button>
+          </div>
+
+          <div id="install-section" class="relative" style="display:none">
+            <button id="btn-install" class="btn-3d-secondary w-full lg:w-auto px-8">
+              📲 Install the app
+            </button>
+            <div id="install-ios-tip" class="absolute left-0 top-full mt-1 w-64 bg-white rounded-xl shadow-lg border border-gray-100 p-4 z-50 text-sm text-gray-700" style="display:none">
+              Tap <strong>Share</strong>, then <strong>“Add to Home Screen”</strong> to install EquiFlow.
+            </div>
+          </div>
+
+          <div id="recent-groups-section" class="pt-2" style="display:none">
+            <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Recent groups</h2>
+            <ul id="recent-groups-list" class="space-y-2"></ul>
+          </div>
+
+          <div class="pt-2">
+            <a href="/en/application" class="inline-flex items-center text-sm text-gray-500 hover:text-primary transition-colors gap-1.5">
+              <span>🚀</span> Coming soon to Google Play and the App Store
+            </a>
+          </div>
+
+          <p class="text-sm text-gray-500">Share costs easily with friends, family or colleagues</p>
+        </section>
+
+        <div class="hidden lg:block">
+          <!-- Conversation redessinée en HTML (l'image /conversation.png est en français) -->
+          <div class="bg-white rounded-2xl shadow-2xl p-6 space-y-4" role="img" aria-label="Friends chatting about who owes whom, then deciding to use EquiFlow">
+            <p class="text-center text-sm text-gray-500">16:29</p>
+            <div class="flex justify-end"><p class="bg-blue-600 text-white rounded-3xl px-5 py-3 text-lg">Hey! So how much do I owe you? 🙂</p></div>
+            <div class="flex"><p class="bg-gray-100 text-gray-900 rounded-3xl px-5 py-3 text-lg max-w-[80%]">No idea… doesn't Romy owe you money?</p></div>
+            <div class="flex justify-end"><p class="bg-blue-600 text-white rounded-3xl px-5 py-3 text-lg">OK, shall we just use EquiFlow?</p></div>
+            <div class="flex"><p class="bg-gray-100 text-gray-900 rounded-3xl px-5 py-3 text-lg">Deal! ☺️</p></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="py-8 border-t border-gray-200 mt-12 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 w-full flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+        <div>
+          © EquiFlow 2025, Website by
+          <a href="https://virgule-studio.fr" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-medium">Virgule-Studio Marseille</a>
+        </div>
+        <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <a href="/en/" class="hover:text-primary transition-colors">Home</a>
+          <a href="/en/tricount-alternative" class="hover:text-primary transition-colors">Tricount alternative</a>
+          <a href="/en/splitwise-alternative" class="hover:text-primary transition-colors">Splitwise alternative</a>
+          <a href="/en/expense-sharing-apps-compared" class="hover:text-primary transition-colors">Comparison</a>
+          <a href="/en/application" class="hover:text-primary transition-colors">Mobile apps</a>
+          <a href="/en/privacy" class="hover:text-primary transition-colors">Privacy</a>
+          <a href="/" hreflang="fr" lang="fr" class="hover:text-primary transition-colors">🇫🇷 Français</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Modal: create a group -->
+  <div id="create-modal" class="modal-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="create-modal-title">
+    <div class="modal-content" role="document">
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h2 id="create-modal-title" class="text-2xl font-bold text-gray-900">Create a new group</h2>
+          <button id="close-create" class="text-gray-400 hover:text-gray-600 text-2xl font-bold w-8 h-8 flex items-center justify-center" aria-label="Close">×</button>
+        </div>
+        <form id="create-form" class="space-y-4" novalidate>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="group-name">
+              Group name <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="group-name"
+              placeholder="Barcelona trip"
+              maxlength="60"
+              class="w-full"
+              autocomplete="off"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="group-description">
+              Description (optional)
+            </label>
+            <textarea
+              id="group-description"
+              placeholder="Describe your group..."
+              maxlength="200"
+              rows="3"
+              class="w-full"
+            ></textarea>
+            <p class="text-xs text-gray-500 mt-1"><span id="desc-counter">0</span>/200</p>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="group-currency">
+              Currency
+            </label>
+            <select id="group-currency" class="w-full">
+              <option value="GBP">£ GBP</option>
+              <option value="USD">$ USD</option>
+              <option value="EUR">€ EUR</option>
+              <option value="CHF">CHF</option>
+              <option value="CAD">$ CAD</option>
+            </select>
+          </div>
+          <div class="flex gap-3 pt-4">
+            <button type="button" id="cancel-create" class="btn-3d-secondary flex-1">Cancel</button>
+            <button type="submit" id="create-submit" class="btn-3d-primary flex-1">Create</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: join a group -->
+  <div id="join-modal" class="modal-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="join-modal-title">
+    <div class="modal-content" role="document">
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h2 id="join-modal-title" class="text-2xl font-bold text-gray-900">Join a group</h2>
+          <button id="close-join" class="text-gray-400 hover:text-gray-600 text-2xl font-bold w-8 h-8 flex items-center justify-center" aria-label="Close">×</button>
+        </div>
+        <form id="join-form" class="space-y-4" novalidate>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2" for="group-link">
+              Group link <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="group-link"
+              placeholder="https://equiflow.fr/en/group/..."
+              class="w-full"
+              autocomplete="off"
+            />
+          </div>
+          <div class="flex gap-3 pt-4">
+            <button type="button" id="cancel-join" class="btn-3d-secondary flex-1">Cancel</button>
+            <button type="submit" id="join-submit" class="btn-3d-primary flex-1">Open group</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" style="display:none" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+    import { getFirestore, collection, addDoc, doc, getDoc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+    import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+    import { getRecentGroups, remove as removeRecentGroup } from '/src/utils/recentGroups.js';
+    import { formatDate } from '/src/en/utils/formatters.js';
+    import { markGroupCreated } from '/src/utils/growth.js';
+    import { registerServiceWorker, getInstallState, promptInstall } from '/src/utils/pwaInstall.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB7rQCdIWcuGxnfx0yLdxHVQ6WxX1TVTGE",
+      authDomain: "equiflow-2079c.firebaseapp.com",
+      projectId: "equiflow-2079c",
+      storageBucket: "equiflow-2079c.firebasestorage.app",
+      messagingSenderId: "809064770838",
+      appId: "1:809064770838:web:d6cc4e4e938e5a79f2f437",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    signInAnonymously(auth).catch(console.error);
+
+    // --- Toast ---
+    let toastTimer;
+    function showToast(message, type = 'success') {
+      clearTimeout(toastTimer);
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast ${type}`;
+      toast.style.display = 'block';
+      toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+
+    // --- Groupes récents ---
+    function renderRecentGroups() {
+      const groups = getRecentGroups();
+      const section = document.getElementById('recent-groups-section');
+      const list = document.getElementById('recent-groups-list');
+
+      if (groups.length === 0) {
+        section.style.display = 'none';
+        return;
+      }
+
+      list.innerHTML = '';
+      groups.forEach(group => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-2 bg-white rounded-xl shadow-sm border border-gray-100 px-4 py-2.5';
+
+        const link = document.createElement('a');
+        link.href = `/en/group/${group.id}`;
+        link.className = 'flex-1 min-w-0 flex items-baseline gap-2 text-left';
+
+        const name = document.createElement('span');
+        name.className = 'font-medium text-gray-900 truncate';
+        name.textContent = group.name;
+
+        const date = document.createElement('span');
+        date.className = 'text-xs text-gray-400 flex-shrink-0';
+        date.textContent = formatDate(group.lastVisitedAt);
+
+        link.append(name, date);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'flex-shrink-0 text-gray-400 hover:text-gray-600 text-lg leading-none px-1';
+        removeBtn.title = 'Remove from list';
+        removeBtn.setAttribute('aria-label', `Remove ${group.name} from recent groups`);
+        removeBtn.textContent = '×';
+        removeBtn.addEventListener('click', () => {
+          removeRecentGroup(group.id);
+          renderRecentGroups();
+        });
+
+        li.append(link, removeBtn);
+        list.appendChild(li);
+      });
+
+      section.style.display = 'block';
+    }
+
+    renderRecentGroups();
+
+    // --- Installation PWA ---
+    registerServiceWorker();
+
+    function renderInstallButton() {
+      const section = document.getElementById('install-section');
+      const state = getInstallState();
+      section.style.display = state === 'available' || state === 'ios' ? 'block' : 'none';
+    }
+
+    document.getElementById('btn-install').addEventListener('click', () => {
+      const state = getInstallState();
+      if (state === 'available') {
+        promptInstall().then(renderInstallButton);
+      } else if (state === 'ios') {
+        const tip = document.getElementById('install-ios-tip');
+        tip.style.display = tip.style.display === 'none' ? 'block' : 'none';
+      }
+    });
+
+    window.addEventListener('beforeinstallprompt', renderInstallButton);
+    window.addEventListener('appinstalled', renderInstallButton);
+    renderInstallButton();
+
+    // --- Modals ---
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    // Fermeture sur clic du backdrop
+    document.querySelectorAll('.modal-overlay').forEach(el => {
+      el.addEventListener('click', e => { if (e.target === el) closeModal(el.id); });
+    });
+
+    // Fermeture sur Echap
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeModal('create-modal'); closeModal('join-modal'); }
+    });
+
+    // --- Boutons ---
+    document.getElementById('btn-create').addEventListener('click', () => openModal('create-modal'));
+    document.getElementById('btn-join').addEventListener('click', () => openModal('join-modal'));
+    document.getElementById('close-create').addEventListener('click', () => closeModal('create-modal'));
+    document.getElementById('cancel-create').addEventListener('click', () => closeModal('create-modal'));
+    document.getElementById('close-join').addEventListener('click', () => closeModal('join-modal'));
+    document.getElementById('cancel-join').addEventListener('click', () => closeModal('join-modal'));
+
+    // Ouverture directe de la création depuis un lien d'acquisition (?create=1)
+    if (new URLSearchParams(location.search).has('create')) {
+      openModal('create-modal');
+    }
+
+    // Compteur description
+    document.getElementById('group-description').addEventListener('input', e => {
+      document.getElementById('desc-counter').textContent = e.target.value.length;
+    });
+
+    // --- Créer un groupe ---
+    document.getElementById('create-form').addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const name = document.getElementById('group-name').value.trim();
+      const description = document.getElementById('group-description').value.trim();
+      const currency = document.getElementById('group-currency').value;
+
+      if (!name) { showToast('Group name is required', 'error'); return; }
+      if (name.length > 60) { showToast('Name cannot exceed 60 characters', 'error'); return; }
+      if (description.length > 200) { showToast('Description cannot exceed 200 characters', 'error'); return; }
+
+      const btn = document.getElementById('create-submit');
+      btn.textContent = 'Creating...';
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      try {
+        const groupRef = await addDoc(collection(db, 'groups'), {
+          name,
+          description,
+          currency,
+          createdAt: serverTimestamp(),
+          createdBy: auth.currentUser?.uid || 'anonymous',
+          deleted: false,
+        });
+
+        const groupId = groupRef.id;
+        markGroupCreated(groupId);
+        const shareLink = `${window.location.origin}/en/group/${groupId}`;
+        await setDoc(doc(db, 'groups', groupId), { shareLink }, { merge: true });
+
+        showToast('Group created!', 'success');
+        window.location.href = `/en/group/${groupId}`;
+      } catch (err) {
+        console.error(err);
+        showToast('Could not create the group', 'error');
+        btn.textContent = 'Create';
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    });
+
+    // --- Rejoindre un groupe ---
+    document.getElementById('join-form').addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const link = document.getElementById('group-link').value.trim();
+      if (!link) { showToast('Please enter the group link', 'error'); return; }
+
+      const btn = document.getElementById('join-submit');
+      btn.textContent = 'Opening...';
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      try {
+        let groupId;
+        try {
+          const url = new URL(link);
+          const parts = url.pathname.split('/');
+          groupId = parts[parts.length - 1];
+        } catch {
+          const parts = link.split('/');
+          groupId = parts[parts.length - 1];
+        }
+
+        const groupDoc = await getDoc(doc(db, 'groups', groupId));
+
+        if (!groupDoc.exists() || groupDoc.data().deleted === true) {
+          showToast("This group does not exist", 'error');
+          btn.textContent = 'Open group';
+          btn.disabled = false;
+          btn.classList.remove('opacity-50', 'cursor-not-allowed');
+          return;
+        }
+
+        showToast('Opening the group…', 'success');
+        window.location.href = `/en/group/${groupId}`;
+      } catch (err) {
+        console.error(err);
+        showToast("Could not open the group", 'error');
+        btn.textContent = 'Open group';
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    });
+  </script>
+
+  <script
+    src="https://websites-monitoring.vercel.app/tracking.js?siteId=equiflow&key=1e76b115b57129b0524f1da0ae6259be"></script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+
+</html>

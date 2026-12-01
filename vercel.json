@@ -5,6 +5,13 @@
     { "source": "/alternative-splitwise", "destination": "/alternative-splitwise.html" },
     { "source": "/comparatif-applications-partage-depenses", "destination": "/comparatif-applications-partage-depenses.html" },
     { "source": "/group/:path*", "destination": "/app.html" },
-    { "source": "/confidentialite", "destination": "/app.html" }
+    { "source": "/confidentialite", "destination": "/app.html" },
+    { "source": "/en", "destination": "/en/index.html" },
+    { "source": "/en/application", "destination": "/en/application.html" },
+    { "source": "/en/tricount-alternative", "destination": "/en/tricount-alternative.html" },
+    { "source": "/en/splitwise-alternative", "destination": "/en/splitwise-alternative.html" },
+    { "source": "/en/expense-sharing-apps-compared", "destination": "/en/expense-sharing-apps-compared.html" },
+    { "source": "/en/group/:path*", "destination": "/en/app.html" },
+    { "source": "/en/privacy", "destination": "/en/app.html" }
   ]
 }
