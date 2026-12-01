@@ -363,6 +363,11 @@
     document.getElementById('close-join').addEventListener('click', () => closeModal('join-modal'));
     document.getElementById('cancel-join').addEventListener('click', () => closeModal('join-modal'));
 
+    // Ouverture directe de la création depuis un lien d'acquisition (?creer=1)
+    if (new URLSearchParams(location.search).has('creer')) {
+      openModal('create-modal');
+    }
+
     // Compteur description
     document.getElementById('group-description').addEventListener('input', e => {
       document.getElementById('desc-counter').textContent = e.target.value.length;

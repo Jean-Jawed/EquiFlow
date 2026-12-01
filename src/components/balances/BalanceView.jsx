@@ -4,6 +4,7 @@ import Button from '../ui/Button';
 import { calculateBalances, calculateSettlements } from '../../utils/calculations';
 import { formatCurrency } from '../../utils/formatters';
 import { generatePDF } from '../../utils/pdfExport';
+import { createGroupUrl } from '../../utils/growth';
 
 const BalanceView = ({ participants, expenses, currency, groupName }) => {
   const balances = useMemo(() => calculateBalances(participants, expenses), [participants, expenses]);
@@ -127,6 +128,17 @@ const BalanceView = ({ participants, expenses, currency, groupName }) => {
             <p className="text-gray-600">
               Aucun remboursement nécessaire
             </p>
+            <div className="mt-6 pt-6 border-t border-gray-100">
+              <p className="text-gray-700 mb-3">
+                Un autre voyage ou une autre sortie en vue ?
+              </p>
+              <a
+                href={createGroupUrl('settled_cta')}
+                className="btn-3d-primary inline-block"
+              >
+                Créer un nouveau groupe
+              </a>
+            </div>
           </div>
         </Card>
       )}

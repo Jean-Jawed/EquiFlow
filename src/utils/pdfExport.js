@@ -57,7 +57,8 @@ export const generatePDF = (groupName, participants, expenses, balances, settlem
       body: expenseData,
       theme: 'striped',
       styles: { fontSize: 9 },
-      headStyles: { fillColor: [59, 130, 246] }
+      headStyles: { fillColor: [59, 130, 246] },
+      margin: { bottom: 18 }
     });
 
     yPos = doc.lastAutoTable.finalY + 10;
@@ -92,7 +93,8 @@ export const generatePDF = (groupName, participants, expenses, balances, settlem
     body: balanceData,
     theme: 'striped',
     styles: { fontSize: 9 },
-    headStyles: { fillColor: [59, 130, 246] }
+    headStyles: { fillColor: [59, 130, 246] },
+      margin: { bottom: 18 }
   });
 
   yPos = doc.lastAutoTable.finalY + 10;
@@ -125,22 +127,32 @@ export const generatePDF = (groupName, participants, expenses, balances, settlem
       body: settlementData,
       theme: 'striped',
       styles: { fontSize: 9 },
-      headStyles: { fillColor: [59, 130, 246] }
+      headStyles: { fillColor: [59, 130, 246] },
+      margin: { bottom: 18 }
     });
   }
 
   // Footer
   const pageCount = doc.internal.getNumberOfPages();
+  const pageHeight = doc.internal.pageSize.height;
+  const promo = 'Généré gratuitement avec EquiFlow - partagez vos dépenses sans inscription sur ';
+  const promoUrl = 'equiflow.fr';
   for (let i = 1; i <= pageCount; i++) {
     doc.setPage(i);
     doc.setFontSize(8);
     doc.setTextColor(128);
-    doc.text(
-      `Page ${i} sur ${pageCount}`,
-      105,
-      doc.internal.pageSize.height - 10,
-      { align: 'center' }
-    );
+    doc.text(`Page ${i} sur ${pageCount}`, 105, pageHeight - 6, { align: 'center' });
+
+    // Mention EquiFlow cliquable
+    const promoWidth = doc.getTextWidth(promo);
+    const urlWidth = doc.getTextWidth(promoUrl);
+    const startX = 105 - (promoWidth + urlWidth) / 2;
+    doc.text(promo, startX, pageHeight - 11);
+    doc.setTextColor(59, 130, 246);
+    doc.textWithLink(promoUrl, startX + promoWidth, pageHeight - 11, {
+      url: 'https://equiflow.fr/?utm_source=equiflow&utm_medium=pdf_export',
+    });
+    doc.setTextColor(128);
   }
 
   // Save

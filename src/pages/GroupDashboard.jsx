@@ -12,6 +12,8 @@ import AddExpenseModal from '../components/expenses/AddExpenseModal';
 import Footer from '../components/layout/Footer';
 import { showToast } from '../utils/toast';
 import { addOrUpdate, remove as removeRecentGroup } from '../utils/recentGroups';
+import { useAuth } from '../components/auth/AuthProvider';
+import { createGroupUrl, isBannerDismissed, dismissBanner } from '../utils/growth';
 
 const GroupDashboard = () => {
   const { groupId } = useParams();
@@ -28,6 +30,8 @@ const GroupDashboard = () => {
   const [deleting, setDeleting] = useState(false);
   const [loading, setLoading] = useState(true);
   const menuRef = useRef(null);
+  const { user } = useAuth();
+  const [bannerDismissed, setBannerDismissed] = useState(() => isBannerDismissed(groupId));
 
   useEffect(() => {
     let recorded = false;
@@ -125,6 +129,8 @@ const GroupDashboard = () => {
     );
   }
 
+  const showBanner = !bannerDismissed && group.createdBy !== user?.uid;
+
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -203,6 +209,31 @@ const GroupDashboard = () => {
         </div>
       </header>
 
+      {/* Bandeau d'acquisition : visible par les invités, pas par le créateur */}
+      {showBanner && (
+        <div className="bg-indigo-50 border-b border-indigo-100">
+          <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center gap-3 text-sm">
+            <p className="flex-1 text-indigo-900">
+              Organisé avec <strong>EquiFlow</strong> : gratuit, sans inscription, sans limite.{' '}
+              <a
+                href={createGroupUrl('group_banner')}
+                className="font-semibold text-indigo-700 underline underline-offset-2 hover:text-indigo-900 whitespace-nowrap"
+              >
+                Créer mon propre groupe →
+              </a>
+            </p>
+            <button
+              onClick={() => { dismissBanner(groupId); setBannerDismissed(true); }}
+              className="text-indigo-400 hover:text-indigo-700 text-lg leading-none px-1"
+              aria-label="Masquer ce message"
+              title="Masquer"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Content */}
       <main className="max-w-7xl mx-auto px-4 py-6 mb-20">
         {activeTab === 'expenses' && (
@@ -247,7 +278,8 @@ const GroupDashboard = () => {
       {showShareModal && (
         <ShareGroupModal
           onClose={() => setShowShareModal(false)}
-          shareLink={group.shareLink}
+          shareLink={group.shareLink || `${window.location.origin}/group/${groupId}`}
+          groupName={group.name}
         />
       )}
 
