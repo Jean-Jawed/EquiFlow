@@ -31,3 +31,5 @@ firebase-debug.log
 firestore-debug.log
 
 documentation/
+# Firebase service account keys
+*firebase-adminsdk*.json
