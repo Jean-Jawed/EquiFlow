@@ -1,6 +1,9 @@
 {
   "rewrites": [
     { "source": "/application", "destination": "/application.html" },
+    { "source": "/alternative-tricount", "destination": "/alternative-tricount.html" },
+    { "source": "/alternative-splitwise", "destination": "/alternative-splitwise.html" },
+    { "source": "/comparatif-applications-partage-depenses", "destination": "/comparatif-applications-partage-depenses.html" },
     { "source": "/group/:path*", "destination": "/app.html" },
     { "source": "/confidentialite", "destination": "/app.html" }
   ]

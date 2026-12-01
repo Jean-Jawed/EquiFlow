@@ -15,8 +15,10 @@ const Footer = () => {
             Virgule-Studio Marseille
           </a>
         </div>
-        <div className="flex gap-6">
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           <Link to="/" className="hover:text-primary transition-colors">Accueil</Link>
+          <a href="/alternative-tricount" className="hover:text-primary transition-colors">Alternative à Tricount</a>
+          <a href="/comparatif-applications-partage-depenses" className="hover:text-primary transition-colors">Comparatif</a>
           <Link to="/application" className="hover:text-primary transition-colors">Applications mobiles</Link>
           <Link to="/confidentialite" className="hover:text-primary transition-colors">Confidentialité</Link>
         </div>

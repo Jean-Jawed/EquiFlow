@@ -4,6 +4,9 @@ export default {
     "./index.html",
     "./application.html",
     "./app.html",
+    "./alternative-tricount.html",
+    "./alternative-splitwise.html",
+    "./comparatif-applications-partage-depenses.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
