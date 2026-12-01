@@ -1,3 +1,4 @@
+import { markGroupCreated } from '../../utils/growth';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db, auth } from '../../firebase';
@@ -52,6 +53,7 @@ const CreateGroupModal = ({ onClose }) => {
       });
 
       const groupId = groupRef.id;
+      markGroupCreated(groupId);
       const shareLink = `${window.location.origin}/group/${groupId}`;
 
       await setDoc(doc(db, `groups/${groupId}`), {

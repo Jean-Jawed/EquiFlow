@@ -13,7 +13,7 @@ import Footer from '../components/layout/Footer';
 import { showToast } from '../utils/toast';
 import { addOrUpdate, remove as removeRecentGroup } from '../utils/recentGroups';
 import { useAuth } from '../components/auth/AuthProvider';
-import { createGroupUrl, isBannerDismissed, dismissBanner } from '../utils/growth';
+import { createGroupUrl, isBannerDismissed, dismissBanner, isGroupCreatedHere } from '../utils/growth';
 
 const GroupDashboard = () => {
   const { groupId } = useParams();
@@ -129,7 +129,8 @@ const GroupDashboard = () => {
     );
   }
 
-  const showBanner = !bannerDismissed && group.createdBy !== user?.uid;
+  const isCreator = isGroupCreatedHere(groupId) || (!!user?.uid && group.createdBy === user.uid);
+  const showBanner = !bannerDismissed && !isCreator;
 
   return (
     <div className="min-h-screen bg-gray-50">
