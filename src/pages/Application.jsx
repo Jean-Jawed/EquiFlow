@@ -53,7 +53,7 @@ const Application = () => {
           <div className="pt-2">
             {(installState === 'available' || installState === 'ios') && (
               <div className="relative inline-block">
-                <button onClick={handleInstallClick} className="btn-3d-primary px-10">
+                <button onClick={handleInstallClick} className="btn-primary px-10">
                   📲 Installer l'application
                 </button>
                 {showIosTip && (

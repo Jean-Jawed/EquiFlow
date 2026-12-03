@@ -3,7 +3,8 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="canonical" href="https://equiflow.fr/alternative-tricount" />
   <link rel="alternate" hreflang="fr" href="https://equiflow.fr/alternative-tricount" />
@@ -31,12 +32,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles/global.css" />
   <link rel="stylesheet" href="/src/styles/article.css" />
 
   <link rel="manifest" href="/manifest.webmanifest" />
-  <meta name="theme-color" content="#3B82F6" />
+  <meta name="theme-color" content="#F4EFE5" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
   <script type="application/ld+json">
@@ -51,7 +52,7 @@
         "dateModified": "2026-12-01",
         "inLanguage": "fr",
         "author": { "@type": "Organization", "name": "EquiFlow", "url": "https://equiflow.fr" },
-        "publisher": { "@type": "Organization", "name": "EquiFlow", "logo": { "@type": "ImageObject", "url": "https://equiflow.fr/logo_equiflow.jpg" } },
+        "publisher": { "@type": "Organization", "name": "EquiFlow", "logo": { "@type": "ImageObject", "url": "https://equiflow.fr/icons/icon-512.png" } },
         "mainEntityOfPage": "https://equiflow.fr/alternative-tricount"
       },
       {
@@ -77,38 +78,38 @@
 </head>
 
 <body>
-  <div class="min-h-screen flex flex-col bg-white">
+  <div class="min-h-screen flex flex-col">
 
-    <header class="bg-white/90 backdrop-blur border-b border-gray-100 sticky top-0 z-30">
+    <header class="bg-paper/90 backdrop-blur-md border-b border-line sticky top-0 z-30">
       <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
         <a href="/" title="Retour à l'accueil" class="flex items-center gap-3">
-          <img src="/logo_equiflow.jpg" alt="Logo EquiFlow" width="40" height="40" class="w-10 h-10 rounded-xl border border-gray-100" />
-          <span class="font-bold text-gray-900">EquiFlow</span>
+          <svg viewBox="0 0 64 64" class="w-9 h-9" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1D1B16"/><rect x="13" y="22" width="18.5" height="7.5" rx="3.75" fill="#F4C93B"/><rect x="32.5" y="22" width="18.5" height="7.5" rx="3.75" fill="#F4C93B"/><rect x="13" y="34.5" width="38" height="7.5" rx="3.75" fill="#FBF8F2"/></svg>
+          <span class="font-display font-extrabold text-[1.3rem] tracking-[-0.04em] leading-none text-ink">equiflow</span>
         </a>
         <div class="flex items-center gap-4">
-          <a href="/en/tricount-alternative" hreflang="en" lang="en" class="text-sm text-gray-500 hover:text-primary">EN</a>
-          <a href="/?creer=1&utm_source=equiflow&utm_medium=seo_alternative_tricount_header" class="btn-3d-primary text-sm" style="padding:10px 18px">Créer un groupe</a>
+          <a href="/en/tricount-alternative" hreflang="en" lang="en" class="text-sm font-medium text-ink-soft hover:text-ink">EN</a>
+          <a href="/?creer=1&utm_source=equiflow&utm_medium=seo_alternative_tricount_header" class="btn-primary text-sm !py-2.5 !px-4">Créer un groupe</a>
         </div>
       </div>
     </header>
 
     <main class="flex-1">
       <!-- Hero -->
-      <section class="bg-[#faf7f1] border-b border-[#efe8da]">
+      <section class="bg-paper-deep/50 border-b border-line">
         <div class="max-w-5xl mx-auto px-4 py-12 md:py-16 grid md:grid-cols-2 gap-10 items-center">
           <div>
             <nav class="text-sm text-gray-500 mb-4" aria-label="Fil d'Ariane">
-              <a href="/" class="hover:text-primary">Accueil</a> <span aria-hidden="true">›</span> Alternative à Tricount
+              <a href="/" class="hover:text-ink underline-offset-2 hover:underline">Accueil</a> <span aria-hidden="true">›</span> Alternative à Tricount
             </nav>
-            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight tracking-tight">
-              L'alternative gratuite à Tricount, <span class="text-primary">sans compte ni application</span>
+            <h1 class="font-display text-[2.6rem] md:text-[3.5rem] font-extrabold leading-[1.02] tracking-[-0.04em]">
+              L'alternative gratuite à Tricount, <span class="mark-static">sans compte ni application</span>
             </h1>
             <p class="mt-5 text-lg text-gray-600">
               Tout le monde dit « on fait un Tricount ». EquiFlow fait la même chose (qui a payé quoi, qui doit combien à qui) sans inscription, sans publicité et sans banque derrière.
             </p>
             <div class="mt-7 flex flex-wrap gap-3">
-              <a href="/?creer=1&utm_source=equiflow&utm_medium=seo_alternative_tricount_hero" class="btn-3d-primary">Créer un groupe gratuit</a>
-              <a href="#comparatif" class="btn-3d-secondary">Voir le comparatif</a>
+              <a href="/?creer=1&utm_source=equiflow&utm_medium=seo_alternative_tricount_hero" class="btn-primary">Créer un groupe gratuit</a>
+              <a href="#comparatif" class="btn-secondary">Voir le comparatif</a>
             </div>
             <p class="mt-4 text-sm text-gray-500">Gratuit · Sans inscription · Sans limite · Dans le navigateur</p>
           </div>
@@ -117,7 +118,7 @@
                sizes="(min-width: 768px) 480px, 100vw"
                width="1264" height="848"
                alt="Quatre amis en terrasse ; l'addition, comme un long ruban, est découpée par des ciseaux en quatre parts égales"
-               class="w-full h-auto rounded-2xl shadow-lg" fetchpriority="high" />
+               class="w-full h-auto rounded-2xl mix-blend-multiply" fetchpriority="high" />
         </div>
       </section>
 
@@ -179,7 +180,7 @@
               <tr>
                 <th scope="col">Critère</th>
                 <th scope="col" class="is-us">
-                  <span class="inline-flex items-center gap-2"><img src="/logo_equiflow.jpg" alt="" width="20" height="20" class="w-5 h-5 rounded-md" /> EquiFlow</span>
+                  <span class="inline-flex items-center gap-2"><svg viewBox="0 0 64 64" class="w-5 h-5 rounded-[5px]" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1D1B16"/><rect x="13" y="22" width="18.5" height="7.5" rx="3.75" fill="#F4C93B"/><rect x="32.5" y="22" width="18.5" height="7.5" rx="3.75" fill="#F4C93B"/><rect x="13" y="34.5" width="38" height="7.5" rx="3.75" fill="#FBF8F2"/></svg> EquiFlow</span>
                 </th>
                 <th scope="col">Tricount</th>
               </tr>
@@ -254,10 +255,10 @@
         </div>
 
         <!-- CTA final -->
-        <div class="mt-14 rounded-2xl bg-[#faf7f1] border border-[#efe8da] p-8 text-center">
-          <p class="text-2xl font-bold text-gray-900 mb-2">Prêt pour le prochain voyage ?</p>
-          <p class="text-gray-600 mb-6">Créez votre groupe en dix secondes et envoyez le lien à vos amis.</p>
-          <a href="/?creer=1&utm_source=equiflow&utm_medium=seo_alternative_tricount_footer" class="btn-3d-primary inline-block">Créer un groupe gratuit</a>
+        <div class="mt-14 rounded-[1.75rem] bg-marker px-6 py-10 sm:p-12 text-center">
+          <p class="font-display text-3xl font-extrabold tracking-[-0.03em] mb-2">Prêt pour le prochain voyage ?</p>
+          <p class="text-ink mb-6">Créez votre groupe en dix secondes et envoyez le lien à vos amis.</p>
+          <a href="/?creer=1&utm_source=equiflow&utm_medium=seo_alternative_tricount_footer" class="btn-primary inline-block">Créer un groupe gratuit</a>
         </div>
 
         <h2>À lire aussi</h2>
@@ -268,19 +269,22 @@
       </article>
     </main>
 
-    <footer class="py-8 border-t border-gray-200 mt-12 bg-gray-50">
-      <div class="max-w-7xl mx-auto px-4 w-full flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
-        <div>
-          © EquiFlow 2025, Website by
-          <a href="https://virgule-studio.fr" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-medium">Virgule-Studio Marseille</a>
+    <footer class="border-t border-line mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row justify-between gap-8 text-sm text-ink-soft">
+        <div class="space-y-3">
+          <a href="/" class="inline-flex items-center gap-2.5" aria-label="EquiFlow, accueil">
+            <svg viewBox="0 0 64 64" class="w-8 h-8" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1D1B16"/><rect x="13" y="22" width="18.5" height="7.5" rx="3.75" fill="#F4C93B"/><rect x="32.5" y="22" width="18.5" height="7.5" rx="3.75" fill="#F4C93B"/><rect x="13" y="34.5" width="38" height="7.5" rx="3.75" fill="#FBF8F2"/></svg>
+            <span class="font-display font-extrabold text-xl tracking-[-0.04em] text-ink">equiflow</span>
+          </a>
+          <p class="text-ink-muted">© 2026 EquiFlow · Site par <a href="https://virgule-studio.fr" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-ink">Virgule-Studio Marseille</a></p>
         </div>
-        <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-          <a href="/" class="hover:text-primary transition-colors">Accueil</a>
-          <a href="/alternative-tricount" class="hover:text-primary transition-colors">Alternative à Tricount</a>
-          <a href="/comparatif-applications-partage-depenses" class="hover:text-primary transition-colors">Comparatif</a>
-          <a href="/application" class="hover:text-primary transition-colors">Applications mobiles</a>
-          <a href="/confidentialite" class="hover:text-primary transition-colors">Confidentialité</a>
-          <a href="/en/tricount-alternative" hreflang="en" lang="en" class="hover:text-primary transition-colors">🇬🇧 English</a>
+        <nav class="flex flex-wrap gap-x-6 gap-y-2 md:justify-end md:max-w-md">
+          <a href="/alternative-tricount" class="hover:text-ink">Alternative à Tricount</a>
+          <a href="/alternative-splitwise" class="hover:text-ink">Alternative à Splitwise</a>
+          <a href="/comparatif-applications-partage-depenses" class="hover:text-ink">Comparatif</a>
+          <a href="/application" class="hover:text-ink">Installer l'application</a>
+          <a href="/confidentialite" class="hover:text-ink">Confidentialité</a>
+          <a href="/en/tricount-alternative" hreflang="en" lang="en" class="hover:text-ink">English</a>
         </nav>
       </div>
     </footer>

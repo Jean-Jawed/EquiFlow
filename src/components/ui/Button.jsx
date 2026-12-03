@@ -6,10 +6,10 @@ const Button = ({
   disabled = false,
   className = ''
 }) => {
-  const baseClass = variant === 'primary' ? 'btn-3d-primary' :
-                    variant === 'secondary' ? 'btn-3d-secondary' :
-                    variant === 'success' ? 'btn-3d-success' :
-                    variant === 'danger' ? 'btn-3d-danger' : 'btn-3d-primary';
+  const baseClass = variant === 'primary' ? 'btn-primary' :
+                    variant === 'secondary' ? 'btn-secondary' :
+                    variant === 'success' ? 'btn-success' :
+                    variant === 'danger' ? 'btn-danger' : 'btn-primary';
 
   return (
     <button

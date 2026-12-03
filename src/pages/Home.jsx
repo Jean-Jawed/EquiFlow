@@ -35,14 +35,14 @@ const Home = () => {
             <div className="space-y-4">
               <button
                 onClick={() => setShowCreateModal(true)}
-                className="btn-3d-primary w-full lg:w-auto px-12"
+                className="btn-primary w-full lg:w-auto px-12"
               >
                 Créer un groupe
               </button>
               
               <button
                 onClick={() => setShowJoinModal(true)}
-                className="btn-3d-secondary w-full lg:w-auto px-12 lg:ml-4"
+                className="btn-secondary w-full lg:w-auto px-12 lg:ml-4"
               >
                 Rejoindre un groupe
               </button>

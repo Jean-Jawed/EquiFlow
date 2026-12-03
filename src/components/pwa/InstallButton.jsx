@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { usePwaInstall, promptInstall } from '../../utils/pwaInstall';
+import Icon from '../ui/Icon';
 
-const InstallButton = () => {
+// Ligne « Installer l'application » du menu du groupe (masquée si déjà installée ou non supportée)
+const InstallButton = ({ onDone }) => {
   const state = usePwaInstall();
   const [showIosTip, setShowIosTip] = useState(false);
 
@@ -10,23 +12,22 @@ const InstallButton = () => {
   const handleClick = () => {
     if (state === 'available') {
       promptInstall();
+      onDone?.();
     } else if (state === 'ios') {
       setShowIosTip((prev) => !prev);
     }
   };
 
   return (
-    <div className="relative">
-      <button
-        onClick={handleClick}
-        className="btn-3d-secondary text-sm"
-      >
-        📲 Installer
+    <div>
+      <button onClick={handleClick} className="menu-item">
+        <Icon name="install" className="w-[18px] h-[18px]" />
+        Installer l'application
       </button>
       {showIosTip && (
-        <div className="absolute right-0 top-full mt-1 w-64 bg-white rounded-xl shadow-lg border border-gray-100 p-4 z-50 text-sm text-gray-700">
-          Appuyez sur <strong>Partager</strong> puis <strong>« Sur l'écran d'accueil »</strong> pour installer EquiFlow.
-        </div>
+        <p className="px-4 pb-3 text-xs text-ink-soft leading-relaxed">
+          Appuyez sur <strong>Partager</strong> puis <strong>« Sur l'écran d'accueil »</strong>.
+        </p>
       )}
     </div>
   );

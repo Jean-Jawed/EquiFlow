@@ -3,7 +3,8 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="canonical" href="https://equiflow.fr/" />
   <link rel="alternate" hreflang="fr" href="https://equiflow.fr/" />
@@ -11,7 +12,7 @@
   <link rel="alternate" hreflang="x-default" href="https://equiflow.fr/" />
 
   <link rel="manifest" href="/manifest.webmanifest" />
-  <meta name="theme-color" content="#3B82F6" />
+  <meta name="theme-color" content="#F4EFE5" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
 
@@ -23,16 +24,16 @@
   <meta property="og:url" content="https://equiflow.fr/" />
   <meta property="og:title" content="EquiFlow – Alternative gratuite à Tricount pour vos dépenses partagées" />
   <meta property="og:description" content="Gérez vos dépenses de groupe simplement. Gratuit, illimité, sans inscription." />
-  <meta property="og:image" content="https://equiflow.fr/logo_equiflow.jpg" />
-  <meta property="og:image:width" content="512" />
-  <meta property="og:image:height" content="512" />
+  <meta property="og:image" content="https://equiflow.fr/illustrations/og-addition-terrasse.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:site_name" content="EquiFlow" />
   <meta property="og:locale" content="fr_FR" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="EquiFlow – Alternative gratuite à Tricount" />
   <meta name="twitter:description" content="Gérez vos dépenses de groupe simplement. Gratuit, illimité, sans inscription." />
-  <meta name="twitter:image" content="https://equiflow.fr/logo_equiflow.jpg" />
+  <meta name="twitter:image" content="https://equiflow.fr/illustrations/og-addition-terrasse.jpg" />
 
   <script type="application/ld+json">
   {
@@ -60,174 +61,325 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
     rel="stylesheet">
 
   <link rel="stylesheet" href="/src/styles/global.css" />
+  <link rel="stylesheet" href="/src/styles/home.css" />
 </head>
 
 <body>
-  <div class="min-h-screen flex flex-col">
+  <!-- Navigation -->
+  <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-b border-transparent transition-colors" id="site-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5" aria-label="EquiFlow, accueil">
+        <svg viewBox="0 0 64 64" class="w-9 h-9" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1D1B16"/><rect x="13" y="22" width="18.5" height="7.5" rx="3.75" fill="#F4C93B"/><rect x="32.5" y="22" width="18.5" height="7.5" rx="3.75" fill="#F4C93B"/><rect x="13" y="34.5" width="38" height="7.5" rx="3.75" fill="#FBF8F2"/></svg>
+        <span class="font-display font-extrabold text-[1.35rem] tracking-[-0.04em] leading-none">equiflow</span>
+      </a>
+      <nav class="flex items-center gap-5 sm:gap-7 text-sm font-medium">
+        <a href="#comment" class="hidden md:inline hover:text-ink text-ink-soft">Comment ça marche</a>
+        <a href="/comparatif-applications-partage-depenses" class="hidden md:inline hover:text-ink text-ink-soft">Comparatif</a>
+        <a href="/en/" hreflang="en" lang="en" class="text-ink-soft hover:text-ink">EN</a>
+        <button type="button" data-open-create class="btn-primary !py-2.5 !px-4 text-sm">Créer un groupe</button>
+      </nav>
+    </div>
+  </header>
 
-    <a href="/en/" hreflang="en" lang="en" class="absolute top-4 right-4 z-10 text-sm text-gray-500 hover:text-primary bg-white/70 rounded-full px-3 py-1 shadow-sm">🇬🇧 English</a>
+  <main>
+    <!-- Hero -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-20 sm:pb-28 grid lg:grid-cols-[1.15fr_0.85fr] gap-14 lg:gap-12 items-center">
+      <div>
+        <p class="eyebrow reveal is-in">Alternative gratuite à Tricount</p>
+        <h1 class="home-h1 mt-5" id="hero-title">Qui doit combien à&nbsp;qui&nbsp;?</h1>
+        <p class="font-display font-bold text-[clamp(1.6rem,3.4vw,2.5rem)] leading-tight tracking-[-0.03em] mt-5">
+          <span class="mark" data-delay="900">EquiFlow fait le calcul.</span>
+        </p>
+        <p class="text-lg text-ink-soft mt-6 max-w-xl reveal" style="--d:0.5s">
+          Créez un groupe, partagez le lien, chacun ajoute ce qu'il a payé. EquiFlow propose les remboursements les plus simples. Gratuit, sans compte et sans appli à installer.
+        </p>
 
-    <main class="flex-1 flex items-center justify-center px-4 bg-gradient-to-br from-blue-50 to-indigo-50">
-      <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-12">
+        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 reveal" style="--d:0.65s">
+          <button type="button" data-open-create class="btn-primary text-base !px-7 !py-4">
+            Créer un groupe gratuit
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button type="button" id="btn-join" class="btn-link">J'ai déjà un lien</button>
+        </div>
 
-        <section class="text-center lg:text-left space-y-8">
-          <div class="space-y-4">
-            <img
-              src="/logo_equiflow.jpg"
-              alt="EquiFlow Logo"
-              class="h-24 mx-auto lg:mx-0 rounded-2xl shadow-lg"
-            />
-            <h1 class="text-6xl font-bold text-gray-900">EquiFlow</h1>
-            <p class="text-xl text-indigo-600 font-medium">Alternative à Tricount, entièrement gratuite et illimitée</p>
-            <p class="text-2xl text-gray-600">Gérez vos dépenses de groupe en toute simplicité</p>
+        <div id="recent-groups-section" class="mt-8 reveal" style="--d:0.75s; display:none">
+          <p class="eyebrow mb-2.5">Reprendre</p>
+          <ul id="recent-groups-list" class="flex flex-wrap gap-2"></ul>
+        </div>
+
+        <ul class="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft reveal" style="--d:0.85s">
+          <li class="flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="w-4 h-4 text-plus" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratuit et illimité</li>
+          <li class="flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="w-4 h-4 text-plus" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sans inscription</li>
+          <li class="flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="w-4 h-4 text-plus" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sans publicité</li>
+        </ul>
+      </div>
+
+      <!-- Conversation -->
+      <div class="relative reveal" style="--d:0.3s">
+        <div class="absolute -inset-x-6 -bottom-8 top-12 bg-marker-soft rounded-[2.5rem] -rotate-3 -z-10" aria-hidden="true"></div>
+        <div class="chat max-w-md mx-auto" id="chat" aria-label="Exemple de conversation de groupe">
+          <div class="chat-head">
+            <div class="flex -space-x-2" aria-hidden="true">
+              <span class="w-8 h-8 rounded-full ring-2 ring-paper-raised bg-[#B5657A] text-white text-xs font-bold flex items-center justify-center font-display">R</span>
+              <span class="w-8 h-8 rounded-full ring-2 ring-paper-raised bg-[#2F7A80] text-white text-xs font-bold flex items-center justify-center font-display">L</span>
+              <span class="w-8 h-8 rounded-full ring-2 ring-paper-raised bg-[#C46A2B] text-white text-xs font-bold flex items-center justify-center font-display">M</span>
+            </div>
+            <div class="leading-tight">
+              <p class="font-semibold text-sm">Week-end à Annecy</p>
+              <p class="text-xs text-ink-muted">Romy, Léa, Max, vous</p>
+            </div>
           </div>
-
-          <div class="space-y-4">
-            <button id="btn-create" class="btn-3d-primary w-full lg:w-auto px-12">
-              Créer un groupe
-            </button>
-            <button id="btn-join" class="btn-3d-secondary w-full lg:w-auto px-12 lg:ml-4">
-              Rejoindre un groupe
-            </button>
+          <div class="chat-body">
+            <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="bubble me">Bon, je vous dois combien pour le chalet&nbsp;?</p>
+            <p class="bubble them"><span class="who" style="color:#B5657A">Romy</span>Aucune idée 😅 C'est pas Léa qui a payé les courses&nbsp;?</p>
+            <p class="bubble them"><span class="who" style="color:#2F7A80">Léa</span>Si&nbsp;! Et Max a fait le plein.</p>
+            <p class="bubble me" data-pause="400">Ok, je crée un EquiFlow</p>
+            <div class="bubble me preview" data-pause="900">
+              <div class="preview-card">
+                <svg viewBox="0 0 64 64" class="w-11 h-11 flex-shrink-0" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#FBF8F2"/><rect x="13" y="22" width="18.5" height="7.5" rx="3.75" fill="#F4C93B"/><rect x="32.5" y="22" width="18.5" height="7.5" rx="3.75" fill="#F4C93B"/><rect x="13" y="34.5" width="38" height="7.5" rx="3.75" fill="#1D1B16"/></svg>
+                <div class="min-w-0 text-sm leading-snug">
+                  <p class="font-semibold">Week-end à Annecy · EquiFlow</p>
+                  <p class="opacity-70 text-xs">Ajoute tes dépenses et vois qui doit combien à qui.</p>
+                  <p class="opacity-50 text-xs mt-0.5">equiflow.fr</p>
+                </div>
+              </div>
+            </div>
+            <p class="bubble them"><span class="who" style="color:#C46A2B">Max</span>Parfait, j'ajoute l'essence 👌</p>
           </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- Comment ça marche -->
+    <section id="comment" class="border-t border-line scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+        <div class="max-w-2xl">
+          <p class="eyebrow reveal">Comment ça marche</p>
+          <h2 class="home-h2 mt-4 reveal" style="--d:0.08s">Aussi simple qu'un message de groupe.</h2>
+        </div>
+        <ol class="mt-14 grid md:grid-cols-3 gap-10 md:gap-8">
+          <li class="reveal" style="--d:0.1s">
+            <span class="step-num">01</span>
+            <hr class="dash my-5" />
+            <h3 class="font-display text-2xl font-bold">Créez le groupe</h3>
+            <p class="text-ink-soft mt-2">Un nom, une devise. Pas d'e-mail, pas de mot de passe, pas de vérification.</p>
+          </li>
+          <li class="reveal" style="--d:0.22s">
+            <span class="step-num">02</span>
+            <hr class="dash my-5" />
+            <h3 class="font-display text-2xl font-bold">Partagez le lien</h3>
+            <p class="text-ink-soft mt-2">Sur WhatsApp, par SMS ou par e-mail. Il s'ouvre dans n'importe quel navigateur, sur téléphone comme sur ordinateur.</p>
+          </li>
+          <li class="reveal" style="--d:0.34s">
+            <span class="step-num">03</span>
+            <hr class="dash my-5" />
+            <h3 class="font-display text-2xl font-bold">Chacun ajoute ses dépenses</h3>
+            <p class="text-ink-soft mt-2">Les soldes se mettent à jour en direct. À la fin, EquiFlow indique qui rembourse qui, et combien.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Démonstration -->
+    <section class="demo" id="demo">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div>
+          <p class="eyebrow">Le calcul</p>
+          <h2 class="home-h2 mt-4">Moins de virements, moins de messages.</h2>
+          <p class="text-lg mt-6 text-paper-raised/75 max-w-lg">
+            Chacun a avancé quelque chose : l'essence, les courses, le resto. Plutôt que de rembourser tout le monde, EquiFlow calcule le chemin le plus court pour que tout le monde soit quitte.
+          </p>
+          <div class="mt-10 flex items-end gap-5">
+            <p class="demo-count" aria-hidden="true"><span class="old">9</span> <span class="new">3</span></p>
+            <p class="pb-3 text-paper-raised/75 leading-snug">virements<br />pour 5 amis</p>
+          </div>
+          <button type="button" data-replay class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-paper-raised/80 hover:text-marker transition-colors">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Rejouer
+          </button>
+        </div>
+        <figure>
+          <svg class="w-full max-w-lg mx-auto" role="img" aria-label="Neuf remboursements croisés entre cinq amis, simplifiés en trois virements"></svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Ce qu'il n'y a pas -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+      <p class="eyebrow reveal">Ce qu'il n'y a pas</p>
+      <div class="mt-8 divide-y divide-dashed divide-line border-y border-dashed border-line">
+        <div class="py-8 sm:py-10 grid md:grid-cols-[1.4fr_1fr] gap-4 md:gap-10 items-end reveal">
+          <p class="claim">Pas de <span class="mark">compte.</span></p>
+          <p class="text-ink-soft text-lg md:pb-2">Ni e-mail, ni mot de passe. On ouvre le lien, on ajoute sa dépense, c'est tout.</p>
+        </div>
+        <div class="py-8 sm:py-10 grid md:grid-cols-[1.4fr_1fr] gap-4 md:gap-10 items-end reveal">
+          <p class="claim">Pas de <span class="mark">banque.</span></p>
+          <p class="text-ink-soft text-lg md:pb-2">Aucune carte ni compte à ouvrir. Remboursez-vous comme vous voulez : virement, espèces, Lydia, Wero…</p>
+        </div>
+        <div class="py-8 sm:py-10 grid md:grid-cols-[1.4fr_1fr] gap-4 md:gap-10 items-end reveal">
+          <p class="claim">Pas de <span class="mark">limite.</span></p>
+          <p class="text-ink-soft text-lg md:pb-2">Groupes, participants et dépenses illimités. Et pas de version payante qui débloque le reste.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cas d'usage -->
+    <section class="bg-paper-deep/60 border-y border-line">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+        <div class="max-w-2xl">
+          <p class="eyebrow reveal">Pour qui</p>
+          <h2 class="home-h2 mt-4 reveal" style="--d:0.08s">Pour tous les «&nbsp;on fait moitié-moitié&nbsp;».</h2>
+        </div>
+        <div class="mt-14 grid md:grid-cols-3 gap-10 md:gap-8">
+          <article class="usecase reveal" style="--d:0.1s">
+            <div class="overflow-hidden rounded-2xl"><img src="/illustrations/road-trip-800.webp" alt="Quatre amis en voiture décapotable sur une route côtière, une tirelire attachée sur le porte-bagages" width="800" height="537" loading="lazy" class="w-full h-auto" /></div>
+            <h3 class="font-display text-2xl font-bold mt-6">Vacances et road trips</h3>
+            <p class="text-ink-soft mt-2">Essence, péages, location, courses : tout le monde avance, personne ne perd le fil.</p>
+          </article>
+          <article class="usecase reveal" style="--d:0.22s">
+            <div class="overflow-hidden rounded-2xl"><img src="/illustrations/addition-terrasse-800.webp" alt="Quatre amis en terrasse ; l'addition est découpée en quatre parts égales" width="800" height="537" loading="lazy" class="w-full h-auto" /></div>
+            <h3 class="font-display text-2xl font-bold mt-6">Restos et soirées</h3>
+            <p class="text-ink-soft mt-2">L'addition en parts égales, ou au centime près quand certains n'ont pris qu'un café.</p>
+          </article>
+          <article class="usecase reveal" style="--d:0.34s">
+            <div class="overflow-hidden rounded-2xl"><img src="/illustrations/porte-ouverte-800.webp" alt="Une jeune femme franchit une porte grande ouverte, téléphone en main, en ignorant les cadenas et formulaires" width="800" height="537" loading="lazy" class="w-full h-auto" /></div>
+            <h3 class="font-display text-2xl font-bold mt-6">L'ami d'un ami</h3>
+            <p class="text-ink-soft mt-2">Celui qui n'installe jamais rien ouvre le lien et ajoute sa dépense. Pas de compte, pas d'excuse.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vous venez d'ailleurs -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
+      <div class="grid md:grid-cols-[1fr_1.2fr] gap-10 items-start">
+        <div class="reveal">
+          <p class="eyebrow">Vous venez d'ailleurs ?</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.035em] leading-tight mt-4">Tricount, Splitwise… et EquiFlow.</h2>
+        </div>
+        <div class="divide-y divide-dashed divide-line border-y border-dashed border-line reveal" style="--d:0.1s">
+          <a href="/alternative-tricount" class="arrow-link w-full justify-between py-5 text-lg group">
+            <span>EquiFlow, l'alternative gratuite à Tricount</span>
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="/alternative-splitwise" class="arrow-link w-full justify-between py-5 text-lg">
+            <span>Une alternative à Splitwise sans limite</span>
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="/comparatif-applications-partage-depenses" class="arrow-link w-full justify-between py-5 text-lg">
+            <span>Le comparatif des applis de partage de dépenses</span>
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appel final -->
+    <section class="px-4 sm:px-6 pb-20">
+      <div class="max-w-6xl mx-auto bg-marker rounded-[2rem] px-6 sm:px-14 py-14 sm:py-20 relative overflow-hidden reveal">
+        <svg viewBox="0 0 64 64" class="absolute -right-10 -bottom-12 w-72 h-72 opacity-[0.08] rotate-12" aria-hidden="true"><rect x="13" y="22" width="18.5" height="7.5" rx="3.75" fill="#1D1B16"/><rect x="32.5" y="22" width="18.5" height="7.5" rx="3.75" fill="#1D1B16"/><rect x="13" y="34.5" width="38" height="7.5" rx="3.75" fill="#1D1B16"/></svg>
+        <h2 class="home-h2 max-w-3xl relative">Le prochain week-end, les comptes seront déjà faits.</h2>
+        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 relative">
+          <button type="button" data-open-create class="btn-primary text-base !px-7 !py-4 hover:!shadow-[0_0_0_4px_#FBF8F2]">Créer un groupe gratuit</button>
           <div id="install-section" class="relative" style="display:none">
-            <button id="btn-install" class="btn-3d-secondary w-full lg:w-auto px-8">
-              📲 Installer l'application
-            </button>
-            <div id="install-ios-tip" class="absolute left-0 top-full mt-1 w-64 bg-white rounded-xl shadow-lg border border-gray-100 p-4 z-50 text-sm text-gray-700" style="display:none">
+            <button type="button" id="btn-install" class="btn-link !bg-none underline underline-offset-4 decoration-2">Installer l'application</button>
+            <div id="install-ios-tip" class="absolute left-0 bottom-full mb-2 w-64 sheet p-4 z-50 text-sm text-ink-soft" style="display:none">
               Appuyez sur <strong>Partager</strong> puis <strong>« Sur l'écran d'accueil »</strong> pour installer EquiFlow.
             </div>
           </div>
-
-          <div id="recent-groups-section" class="pt-2" style="display:none">
-            <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Groupes récents</h2>
-            <ul id="recent-groups-list" class="space-y-2"></ul>
-          </div>
-
-          <div class="pt-2">
-            <a href="/application" class="inline-flex items-center text-sm text-gray-500 hover:text-primary transition-colors gap-1.5">
-              <span>🚀</span> Bientôt disponible sur Google Play et l'App Store
-            </a>
-          </div>
-
-          <p class="text-sm text-gray-500">Partagez vos frais facilement entre amis, famille ou collègues</p>
-        </section>
-
-        <div class="hidden lg:block">
-          <img
-            src="/conversation.png"
-            alt="Conversation illustration"
-            class="w-full h-auto rounded-2xl shadow-2xl"
-          />
         </div>
-
       </div>
-    </main>
+    </section>
+  </main>
 
-    <footer class="py-8 border-t border-gray-200 mt-12 bg-gray-50">
-      <div class="max-w-7xl mx-auto px-4 w-full flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
-        <div>
-          © EquiFlow 2025, Website by
-          <a href="https://virgule-studio.fr" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-medium">Virgule-Studio Marseille</a>
-        </div>
-        <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-          <a href="/" class="hover:text-primary transition-colors">Accueil</a>
-          <a href="/alternative-tricount" class="hover:text-primary transition-colors">Alternative à Tricount</a>
-          <a href="/comparatif-applications-partage-depenses" class="hover:text-primary transition-colors">Comparatif</a>
-          <a href="/application" class="hover:text-primary transition-colors">Applications mobiles</a>
-          <a href="/confidentialite" class="hover:text-primary transition-colors">Confidentialité</a>
-          <a href="/en/" hreflang="en" lang="en" class="hover:text-primary transition-colors">🇬🇧 English</a>
-        </nav>
+  <footer class="border-t border-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row justify-between gap-8 text-sm text-ink-soft">
+      <div class="space-y-3">
+        <a href="/" class="inline-flex items-center gap-2.5" aria-label="EquiFlow, accueil">
+          <svg viewBox="0 0 64 64" class="w-8 h-8" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1D1B16"/><rect x="13" y="22" width="18.5" height="7.5" rx="3.75" fill="#F4C93B"/><rect x="32.5" y="22" width="18.5" height="7.5" rx="3.75" fill="#F4C93B"/><rect x="13" y="34.5" width="38" height="7.5" rx="3.75" fill="#FBF8F2"/></svg>
+          <span class="font-display font-extrabold text-xl tracking-[-0.04em] text-ink">equiflow</span>
+        </a>
+        <p class="text-ink-muted">© <span data-year>2026</span> EquiFlow · Site par <a href="https://virgule-studio.fr" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-ink">Virgule-Studio Marseille</a></p>
       </div>
-    </footer>
+      <nav class="flex flex-wrap gap-x-6 gap-y-2 md:justify-end md:max-w-md">
+        <a href="/alternative-tricount" class="hover:text-ink">Alternative à Tricount</a>
+        <a href="/alternative-splitwise" class="hover:text-ink">Alternative à Splitwise</a>
+        <a href="/comparatif-applications-partage-depenses" class="hover:text-ink">Comparatif</a>
+        <a href="/application" class="hover:text-ink">Installer l'application</a>
+        <a href="/confidentialite" class="hover:text-ink">Confidentialité</a>
+        <a href="/en/" hreflang="en" lang="en" class="hover:text-ink">English</a>
+      </nav>
+    </div>
+  </footer>
 
-  </div>
-
-  <!-- Modal : Créer un groupe -->
+  <!-- Modale : créer un groupe -->
   <div id="create-modal" class="modal-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="create-modal-title">
     <div class="modal-content" role="document">
-      <div class="p-6">
-        <div class="flex items-center justify-between mb-6">
-          <h2 id="create-modal-title" class="text-2xl font-bold text-gray-900">Créer un nouveau groupe</h2>
-          <button id="close-create" class="text-gray-400 hover:text-gray-600 text-2xl font-bold w-8 h-8 flex items-center justify-center" aria-label="Fermer">×</button>
+      <div class="p-6 sm:p-7">
+        <div class="flex items-start justify-between gap-4 mb-6">
+          <div>
+            <h2 id="create-modal-title" class="font-display text-[1.6rem] leading-tight font-bold">Nouveau groupe</h2>
+            <p class="text-ink-soft text-sm mt-1">Vous pourrez ajouter les participants juste après.</p>
+          </div>
+          <button type="button" id="close-create" class="btn-icon -mr-2 -mt-1" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
         </div>
-        <form id="create-form" class="space-y-4" novalidate>
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2" for="group-name">
-              Nom du groupe <span class="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              id="group-name"
-              placeholder="Vacances Barcelone"
-              maxlength="60"
-              class="w-full"
-              autocomplete="off"
-            />
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2" for="group-description">
-              Description (optionnel)
-            </label>
-            <textarea
-              id="group-description"
-              placeholder="Décrivez votre groupe..."
-              maxlength="200"
-              rows="3"
-              class="w-full"
-            ></textarea>
-            <p class="text-xs text-gray-500 mt-1"><span id="desc-counter">0</span>/200</p>
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2" for="group-currency">
-              Devise
-            </label>
-            <select id="group-currency" class="w-full">
-              <option value="EUR">€ EUR</option>
-              <option value="USD">$ USD</option>
-              <option value="GBP">£ GBP</option>
-              <option value="CHF">CHF</option>
-              <option value="CAD">$ CAD</option>
-            </select>
-          </div>
-          <div class="flex gap-3 pt-4">
-            <button type="button" id="cancel-create" class="btn-3d-secondary flex-1">Annuler</button>
-            <button type="submit" id="create-submit" class="btn-3d-primary flex-1">Créer</button>
+        <form id="create-form" class="space-y-5" novalidate>
+          <label class="block">
+            <span class="block text-sm font-semibold mb-2">Nom du groupe</span>
+            <input type="text" id="group-name" placeholder="Week-end à Annecy" maxlength="60" class="w-full" autocomplete="off" />
+          </label>
+          <label class="block">
+            <span class="block text-sm font-semibold mb-2">Description <span class="font-normal text-ink-muted">(facultatif)</span></span>
+            <textarea id="group-description" placeholder="Les dates, le lieu…" maxlength="200" rows="2" class="w-full"></textarea>
+            <span class="block text-xs text-ink-muted mt-1 text-right"><span id="desc-counter">0</span>/200</span>
+          </label>
+          <fieldset>
+            <legend class="block text-sm font-semibold mb-2">Devise</legend>
+            <div class="flex flex-wrap gap-2" id="currency-chips">
+              <label class="chip"><input type="radio" name="currency" value="EUR" class="sr-only" checked />€ Euro</label>
+              <label class="chip"><input type="radio" name="currency" value="USD" class="sr-only" />$ Dollar</label>
+              <label class="chip"><input type="radio" name="currency" value="GBP" class="sr-only" />£ Livre</label>
+              <label class="chip"><input type="radio" name="currency" value="CHF" class="sr-only" />CHF</label>
+              <label class="chip"><input type="radio" name="currency" value="CAD" class="sr-only" />$ CA</label>
+            </div>
+          </fieldset>
+          <div class="flex gap-3 pt-3">
+            <button type="button" id="cancel-create" class="btn-secondary">Annuler</button>
+            <button type="submit" id="create-submit" class="btn-primary flex-1">Créer le groupe</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- Modal : Rejoindre un groupe -->
+  <!-- Modale : rejoindre un groupe -->
   <div id="join-modal" class="modal-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="join-modal-title">
     <div class="modal-content" role="document">
-      <div class="p-6">
-        <div class="flex items-center justify-between mb-6">
-          <h2 id="join-modal-title" class="text-2xl font-bold text-gray-900">Rejoindre un groupe</h2>
-          <button id="close-join" class="text-gray-400 hover:text-gray-600 text-2xl font-bold w-8 h-8 flex items-center justify-center" aria-label="Fermer">×</button>
-        </div>
-        <form id="join-form" class="space-y-4" novalidate>
+      <div class="p-6 sm:p-7">
+        <div class="flex items-start justify-between gap-4 mb-6">
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2" for="group-link">
-              Lien du groupe <span class="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              id="group-link"
-              placeholder="https://equiflow.fr/group/..."
-              class="w-full"
-              autocomplete="off"
-            />
+            <h2 id="join-modal-title" class="font-display text-[1.6rem] leading-tight font-bold">Rejoindre un groupe</h2>
+            <p class="text-ink-soft text-sm mt-1">Collez le lien reçu sur WhatsApp, par SMS ou par e-mail.</p>
           </div>
-          <div class="flex gap-3 pt-4">
-            <button type="button" id="cancel-join" class="btn-3d-secondary flex-1">Annuler</button>
-            <button type="submit" id="join-submit" class="btn-3d-primary flex-1">Accéder au groupe</button>
+          <button type="button" id="close-join" class="btn-icon -mr-2 -mt-1" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <form id="join-form" class="space-y-5" novalidate>
+          <label class="block">
+            <span class="block text-sm font-semibold mb-2">Lien du groupe</span>
+            <input type="text" id="group-link" placeholder="https://equiflow.fr/group/…" class="w-full" autocomplete="off" />
+          </label>
+          <div class="flex gap-3 pt-3">
+            <button type="button" id="cancel-join" class="btn-secondary">Annuler</button>
+            <button type="submit" id="join-submit" class="btn-primary flex-1">Ouvrir le groupe</button>
           </div>
         </form>
       </div>
@@ -242,9 +394,33 @@
     import { getFirestore, collection, addDoc, doc, getDoc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
     import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
     import { getRecentGroups, remove as removeRecentGroup } from '/src/utils/recentGroups.js';
-    import { formatDate } from '/src/utils/formatters.js';
     import { markGroupCreated } from '/src/utils/growth.js';
     import { registerServiceWorker, getInstallState, promptInstall } from '/src/utils/pwaInstall.js';
+    import { initReveal, splitWords, initChat, initDemo, setYear } from '/src/home/landing.js';
+
+    // --- Animations ---
+    splitWords('#hero-title');
+    initReveal();
+    initChat(document.getElementById('chat'));
+    initDemo({
+      root: document.getElementById('demo'),
+      people: [
+        { name: 'Léa', color: '#2F7A80' },
+        { name: 'Max', color: '#C46A2B' },
+        { name: 'Romy', color: '#B5657A' },
+        { name: 'Tom', color: '#4F7A3A' },
+        { name: 'Inès', color: '#5A5F9E' },
+      ],
+      tangle: [[3, 0], [4, 0], [2, 1], [3, 1], [4, 2], [1, 0], [2, 0], [3, 4], [4, 1]],
+      simple: [[3, 0, '42 €'], [4, 0, '18 €'], [2, 1, '35 €']],
+    });
+    setYear();
+
+    // Ombre de la barre de navigation après défilement
+    const header = document.getElementById('site-header');
+    const onScroll = () => header.classList.toggle('border-line', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
     const firebaseConfig = {
       apiKey: "AIzaSyB7rQCdIWcuGxnfx0yLdxHVQ6WxX1TVTGE",
@@ -267,7 +443,7 @@
       const toast = document.getElementById('toast');
       toast.textContent = message;
       toast.className = `toast ${type}`;
-      toast.style.display = 'block';
+      toast.style.display = 'flex';
       toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3000);
     }
 
@@ -283,30 +459,21 @@
       }
 
       list.innerHTML = '';
-      groups.forEach(group => {
+      groups.slice(0, 4).forEach(group => {
         const li = document.createElement('li');
-        li.className = 'flex items-center justify-between gap-2 bg-white rounded-xl shadow-sm border border-gray-100 px-4 py-2.5';
+        li.className = 'chip !pr-1.5 group';
 
         const link = document.createElement('a');
         link.href = `/group/${group.id}`;
-        link.className = 'flex-1 min-w-0 flex items-baseline gap-2 text-left';
-
-        const name = document.createElement('span');
-        name.className = 'font-medium text-gray-900 truncate';
-        name.textContent = group.name;
-
-        const date = document.createElement('span');
-        date.className = 'text-xs text-gray-400 flex-shrink-0';
-        date.textContent = formatDate(group.lastVisitedAt);
-
-        link.append(name, date);
+        link.className = 'max-w-[14rem] truncate font-semibold';
+        link.textContent = group.name;
 
         const removeBtn = document.createElement('button');
         removeBtn.type = 'button';
-        removeBtn.className = 'flex-shrink-0 text-gray-400 hover:text-gray-600 text-lg leading-none px-1';
+        removeBtn.className = 'w-6 h-6 rounded-full inline-flex items-center justify-center text-ink-muted hover:bg-paper-deep hover:text-ink';
         removeBtn.title = 'Retirer de la liste';
         removeBtn.setAttribute('aria-label', `Retirer ${group.name} des groupes récents`);
-        removeBtn.textContent = '×';
+        removeBtn.innerHTML = '<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
         removeBtn.addEventListener('click', () => {
           removeRecentGroup(group.id);
           renderRecentGroups();
@@ -344,28 +511,26 @@
     window.addEventListener('appinstalled', renderInstallButton);
     renderInstallButton();
 
-    // --- Modals ---
+    // --- Modales ---
     function openModal(id) {
       document.getElementById(id).style.display = 'flex';
       document.body.style.overflow = 'hidden';
+      setTimeout(() => document.querySelector(`#${id} input[type="text"]`)?.focus(), 50);
     }
     function closeModal(id) {
       document.getElementById(id).style.display = 'none';
       document.body.style.overflow = '';
     }
 
-    // Fermeture sur clic du backdrop
     document.querySelectorAll('.modal-overlay').forEach(el => {
       el.addEventListener('click', e => { if (e.target === el) closeModal(el.id); });
     });
 
-    // Fermeture sur Echap
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') { closeModal('create-modal'); closeModal('join-modal'); }
     });
 
-    // --- Boutons ---
-    document.getElementById('btn-create').addEventListener('click', () => openModal('create-modal'));
+    document.querySelectorAll('[data-open-create]').forEach(btn => btn.addEventListener('click', () => openModal('create-modal')));
     document.getElementById('btn-join').addEventListener('click', () => openModal('join-modal'));
     document.getElementById('close-create').addEventListener('click', () => closeModal('create-modal'));
     document.getElementById('cancel-create').addEventListener('click', () => closeModal('create-modal'));
@@ -377,7 +542,6 @@
       openModal('create-modal');
     }
 
-    // Compteur description
     document.getElementById('group-description').addEventListener('input', e => {
       document.getElementById('desc-counter').textContent = e.target.value.length;
     });
@@ -388,16 +552,15 @@
 
       const name = document.getElementById('group-name').value.trim();
       const description = document.getElementById('group-description').value.trim();
-      const currency = document.getElementById('group-currency').value;
+      const currency = document.querySelector('input[name="currency"]:checked')?.value || 'EUR';
 
-      if (!name) { showToast('Le nom du groupe est obligatoire', 'error'); return; }
+      if (!name) { showToast('Donnez un nom au groupe', 'error'); return; }
       if (name.length > 60) { showToast('Le nom ne peut pas dépasser 60 caractères', 'error'); return; }
       if (description.length > 200) { showToast('La description ne peut pas dépasser 200 caractères', 'error'); return; }
 
       const btn = document.getElementById('create-submit');
-      btn.textContent = 'Création...';
+      btn.textContent = 'Création…';
       btn.disabled = true;
-      btn.classList.add('opacity-50', 'cursor-not-allowed');
 
       try {
         const groupRef = await addDoc(collection(db, 'groups'), {
@@ -414,14 +577,12 @@
         const shareLink = `${window.location.origin}/group/${groupId}`;
         await setDoc(doc(db, 'groups', groupId), { shareLink }, { merge: true });
 
-        showToast('Groupe créé avec succès !', 'success');
         window.location.href = `/group/${groupId}`;
       } catch (err) {
         console.error(err);
         showToast('Erreur lors de la création du groupe', 'error');
-        btn.textContent = 'Créer';
+        btn.textContent = 'Créer le groupe';
         btn.disabled = false;
-        btn.classList.remove('opacity-50', 'cursor-not-allowed');
       }
     });
 
@@ -430,21 +591,20 @@
       e.preventDefault();
 
       const link = document.getElementById('group-link').value.trim();
-      if (!link) { showToast('Veuillez entrer le lien du groupe', 'error'); return; }
+      if (!link) { showToast('Collez le lien du groupe', 'error'); return; }
 
       const btn = document.getElementById('join-submit');
-      btn.textContent = 'Connexion...';
+      btn.textContent = 'Ouverture…';
       btn.disabled = true;
-      btn.classList.add('opacity-50', 'cursor-not-allowed');
 
       try {
         let groupId;
         try {
           const url = new URL(link);
-          const parts = url.pathname.split('/');
+          const parts = url.pathname.split('/').filter(Boolean);
           groupId = parts[parts.length - 1];
         } catch {
-          const parts = link.split('/');
+          const parts = link.split('/').filter(Boolean);
           groupId = parts[parts.length - 1];
         }
 
@@ -452,20 +612,17 @@
 
         if (!groupDoc.exists() || groupDoc.data().deleted === true) {
           showToast("Ce groupe n'existe pas", 'error');
-          btn.textContent = 'Accéder au groupe';
+          btn.textContent = 'Ouvrir le groupe';
           btn.disabled = false;
-          btn.classList.remove('opacity-50', 'cursor-not-allowed');
           return;
         }
 
-        showToast('Accès au groupe réussi !', 'success');
         window.location.href = `/group/${groupId}`;
       } catch (err) {
         console.error(err);
         showToast("Erreur lors de l'accès au groupe", 'error');
-        btn.textContent = 'Accéder au groupe';
+        btn.textContent = 'Ouvrir le groupe';
         btn.disabled = false;
-        btn.classList.remove('opacity-50', 'cursor-not-allowed');
       }
     });
   </script>

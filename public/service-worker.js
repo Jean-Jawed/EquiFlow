@@ -1,4 +1,4 @@
-const CACHE_NAME = 'equiflow-shell-v1';
+const CACHE_NAME = 'equiflow-shell-v2';
 
 const PRECACHE_URLS = [
   '/',

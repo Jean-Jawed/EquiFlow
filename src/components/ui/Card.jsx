@@ -1,7 +1,7 @@
 const Card = ({ children, className = '', onClick }) => {
   return (
-    <div 
-      className={`card ${className}`}
+    <div
+      className={`sheet p-5 ${className}`}
       onClick={onClick}
       style={{ cursor: onClick ? 'pointer' : 'default' }}
     >

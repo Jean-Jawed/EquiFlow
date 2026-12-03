@@ -3,6 +3,7 @@ import { db, auth } from '../../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import Modal from '../ui/Modal';
 import Input from '../ui/Input';
+import Icon from '../ui/Icon';
 import Button from '../ui/Button';
 import { showToast } from '../../utils/toast';
 import { getRandomColor } from '../../utils/colors';
@@ -86,15 +87,14 @@ const AddParticipantModal = ({ onClose, groupId }) => {
                 />
               </div>
               {names.length > 1 && (
-                <Button
+                <button
                   type="button"
-                  variant="danger"
                   onClick={() => removeField(field.id)}
-                  className="mb-[2px] px-3"
+                  className="btn-icon mb-1 hover:!text-minus"
                   aria-label="Supprimer"
                 >
-                  ✕
-                </Button>
+                  <Icon name="close" />
+                </button>
               )}
             </div>
           ))}
@@ -105,7 +105,7 @@ const AddParticipantModal = ({ onClose, groupId }) => {
             type="button"
             variant="secondary"
             onClick={addField}
-            className="w-full border-dashed"
+            className="w-full !border-dashed"
           >
             + Ajouter un autre participant
           </Button>

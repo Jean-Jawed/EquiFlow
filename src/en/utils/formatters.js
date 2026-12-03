@@ -8,10 +8,12 @@ const SYMBOLS = {
 
 // Format anglais : symbole devant le montant (€12.50, -$8.00, CHF 20.00)
 export const formatCurrency = (amount, currency) => {
-  const value = Number(amount);
+  const value = Number(amount) || 0;
   const symbol = SYMBOLS[currency] ?? `${currency} `;
   const sign = value < 0 ? '-' : '';
-  return `${sign}${symbol}${Math.abs(value).toFixed(2)}`;
+  const [int, dec] = Math.abs(value).toFixed(2).split('.');
+  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return `${sign}${symbol}${grouped}.${dec}`;
 };
 
 export const formatDate = (timestamp) => {

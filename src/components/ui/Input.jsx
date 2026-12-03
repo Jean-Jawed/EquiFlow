@@ -1,10 +1,10 @@
-const Input = ({ label, type = 'text', value, onChange, placeholder, required, maxLength }) => {
+const Input = ({ label, type = 'text', value, onChange, placeholder, required, maxLength, step, autoFocus }) => {
   return (
-    <div>
+    <label className="block">
       {label && (
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          {label} {required && <span className="text-error">*</span>}
-        </label>
+        <span className="block text-sm font-semibold text-ink mb-2">
+          {label}
+        </span>
       )}
       <input
         type={type}
@@ -13,9 +13,11 @@ const Input = ({ label, type = 'text', value, onChange, placeholder, required, m
         placeholder={placeholder}
         required={required}
         maxLength={maxLength}
+        step={step}
+        autoFocus={autoFocus}
         className="w-full"
       />
-    </div>
+    </label>
   );
 };
 

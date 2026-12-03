@@ -1,20 +1,20 @@
 import Footer from '../components/layout/Footer';
-import { Link } from 'react-router-dom';
+import Logo from '../components/ui/Logo';
 
 const Privacy = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
-      <header className="bg-white shadow-sm sticky top-0 z-30">
-        <div className="max-w-4xl mx-auto px-4 py-4">
-          <Link to="/" title="Retour à l'accueil" className="inline-block transition-transform hover:scale-105">
-            <img src="/logo_equiflow.jpg" alt="EquiFlow Logo" className="w-12 h-12 rounded-xl shadow-sm border border-gray-100" />
-          </Link>
+    <div className="min-h-screen flex flex-col">
+      <header className="sticky top-0 z-30 bg-paper/95 backdrop-blur-md border-b border-line">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center">
+          <a href="/" title="Retour à l'accueil">
+            <Logo />
+          </a>
         </div>
       </header>
 
       <main className="flex-1 max-w-4xl mx-auto w-full px-4 py-12">
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-12 prose prose-indigo max-w-none">
-          <h1 className="text-3xl font-bold mb-2">Politique de confidentialité</h1>
+        <div className="sheet p-6 sm:p-12 max-w-none leading-relaxed text-ink [&_p]:mb-3 [&_h2]:font-display">
+          <h1 className="font-display text-4xl font-extrabold tracking-tight mb-2">Politique de confidentialité</h1>
           <p className="text-gray-500 text-sm mb-8">Dernière mise à jour : 29 avril 2026</p>
 
           <p>
@@ -26,7 +26,7 @@ const Privacy = () => {
           <ul className="list-disc pl-5 mb-4">
             <li><strong>Jawed Tahir</strong>, résidant à Marseille, France</li>
             <li><strong>Contact e-mail :</strong> jawed_tahir@yahoo.fr</li>
-            <li><strong>Formulaire de contact :</strong> <a href="https://javed.fr/contact.html" className="text-primary hover:underline">https://javed.fr/contact.html</a></li>
+            <li><strong>Formulaire de contact :</strong> <a href="https://javed.fr/contact.html" className="underline underline-offset-2 decoration-marker decoration-2 hover:decoration-ink">https://javed.fr/contact.html</a></li>
           </ul>
 
           <h2 className="text-xl font-semibold mt-8 mb-4">2. Principe général : aucune identification personnelle</h2>
@@ -83,7 +83,7 @@ const Privacy = () => {
             L'hébergement est configuré sur la région multi-régionale eur3 (Europe), ce qui signifie que les données sont stockées exclusivement au sein de l'Union européenne.
           </p>
           <p>
-            Google Cloud agit en qualité de sous-traitant au sens du RGPD. Pour plus d'informations sur les engagements de Google en matière de protection des données, vous pouvez consulter : <a href="https://cloud.google.com/terms/data-processing-addendum" className="text-primary hover:underline">https://cloud.google.com/terms/data-processing-addendum</a>
+            Google Cloud agit en qualité de sous-traitant au sens du RGPD. Pour plus d'informations sur les engagements de Google en matière de protection des données, vous pouvez consulter : <a href="https://cloud.google.com/terms/data-processing-addendum" className="underline underline-offset-2 decoration-marker decoration-2 hover:decoration-ink">https://cloud.google.com/terms/data-processing-addendum</a>
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-4">8. Durée de conservation et suppression</h2>
@@ -118,7 +118,7 @@ const Privacy = () => {
             Pour toute question relative à vos droits, vous pouvez nous contacter à jawed_tahir@yahoo.fr. Nous nous engageons à répondre dans un délai d'un mois.
           </p>
           <p>
-            Vous disposez également du droit d'introduire une réclamation auprès de la Commission Nationale de l'Informatique et des Libertés (CNIL), 3 place de Fontenoy, 75007 Paris — <a href="https://www.cnil.fr" className="text-primary hover:underline">www.cnil.fr</a>.
+            Vous disposez également du droit d'introduire une réclamation auprès de la Commission Nationale de l'Informatique et des Libertés (CNIL), 3 place de Fontenoy, 75007 Paris — <a href="https://www.cnil.fr" className="underline underline-offset-2 decoration-marker decoration-2 hover:decoration-ink">www.cnil.fr</a>.
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-4">10. Sécurité</h2>
@@ -154,7 +154,7 @@ const Privacy = () => {
           <p>
             Pour toute question relative à cette politique ou au traitement de vos données :<br />
             <strong>E-mail :</strong> jawed_tahir@yahoo.fr<br />
-            <strong>Formulaire :</strong> <a href="https://javed.fr/contact.html" className="text-primary hover:underline">https://javed.fr/contact.html</a>
+            <strong>Formulaire :</strong> <a href="https://javed.fr/contact.html" className="underline underline-offset-2 decoration-marker decoration-2 hover:decoration-ink">https://javed.fr/contact.html</a>
           </p>
         </div>
       </main>

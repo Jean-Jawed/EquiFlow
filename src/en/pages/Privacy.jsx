@@ -1,26 +1,27 @@
 import Footer from '../components/layout/Footer';
+import Logo from '../../components/ui/Logo';
 
 const Privacy = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
-      <header className="bg-white shadow-sm sticky top-0 z-30">
-        <div className="max-w-4xl mx-auto px-4 py-4">
-          <a href="/en/" title="Back to home" className="inline-block transition-transform hover:scale-105">
-            <img src="/logo_equiflow.jpg" alt="EquiFlow Logo" className="w-12 h-12 rounded-xl shadow-sm border border-gray-100" />
+    <div className="min-h-screen flex flex-col">
+      <header className="sticky top-0 z-30 bg-paper/95 backdrop-blur-md border-b border-line">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center">
+          <a href="/en/" title="Back to home">
+            <Logo />
           </a>
         </div>
       </header>
 
       <main className="flex-1 max-w-4xl mx-auto w-full px-4 py-12">
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-12 prose prose-indigo max-w-none">
-          <h1 className="text-3xl font-bold mb-2">Privacy policy</h1>
+        <div className="sheet p-6 sm:p-12 max-w-none leading-relaxed text-ink [&_p]:mb-3 [&_h2]:font-display">
+          <h1 className="font-display text-4xl font-extrabold tracking-tight mb-2">Privacy policy</h1>
           <p className="text-gray-500 text-sm mb-8">Last updated: 29 April 2026</p>
 
           <p>
             This privacy policy describes how data is processed when you use the equiflow.fr website and the Equiflow Android app (together, "the Service"). It applies identically to both, as the data processing is exactly the same.
           </p>
           <p className="text-sm text-gray-500">
-            This is an English translation provided for convenience. The <a href="/confidentialite" hrefLang="fr" className="text-primary hover:underline">French version</a> is the reference text.
+            This is an English translation provided for convenience. The <a href="/confidentialite" hrefLang="fr" className="underline underline-offset-2 decoration-marker decoration-2 hover:decoration-ink">French version</a> is the reference text.
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-4">1. Data controller</h2>
@@ -28,7 +29,7 @@ const Privacy = () => {
           <ul className="list-disc pl-5 mb-4">
             <li><strong>Jawed Tahir</strong>, based in Marseille, France</li>
             <li><strong>Email:</strong> jawed_tahir@yahoo.fr</li>
-            <li><strong>Contact form:</strong> <a href="https://javed.fr/contact.html" className="text-primary hover:underline">https://javed.fr/contact.html</a></li>
+            <li><strong>Contact form:</strong> <a href="https://javed.fr/contact.html" className="underline underline-offset-2 decoration-marker decoration-2 hover:decoration-ink">https://javed.fr/contact.html</a></li>
           </ul>
 
           <h2 className="text-xl font-semibold mt-8 mb-4">2. General principle: no personal identification</h2>
@@ -85,7 +86,7 @@ const Privacy = () => {
             Hosting is configured on the eur3 (Europe) multi-region, which means the data is stored exclusively within the European Union.
           </p>
           <p>
-            Google Cloud acts as a processor within the meaning of the GDPR. For more information on Google's data protection commitments, see: <a href="https://cloud.google.com/terms/data-processing-addendum" className="text-primary hover:underline">https://cloud.google.com/terms/data-processing-addendum</a>
+            Google Cloud acts as a processor within the meaning of the GDPR. For more information on Google's data protection commitments, see: <a href="https://cloud.google.com/terms/data-processing-addendum" className="underline underline-offset-2 decoration-marker decoration-2 hover:decoration-ink">https://cloud.google.com/terms/data-processing-addendum</a>
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-4">8. Retention and deletion</h2>
@@ -120,7 +121,7 @@ const Privacy = () => {
             For any question about your rights, you can contact us at jawed_tahir@yahoo.fr. We undertake to reply within one month.
           </p>
           <p>
-            You also have the right to lodge a complaint with the French data protection authority, the Commission Nationale de l'Informatique et des Libertés (CNIL), 3 place de Fontenoy, 75007 Paris, France — <a href="https://www.cnil.fr" className="text-primary hover:underline">www.cnil.fr</a>.
+            You also have the right to lodge a complaint with the French data protection authority, the Commission Nationale de l'Informatique et des Libertés (CNIL), 3 place de Fontenoy, 75007 Paris, France — <a href="https://www.cnil.fr" className="underline underline-offset-2 decoration-marker decoration-2 hover:decoration-ink">www.cnil.fr</a>.
           </p>
 
           <h2 className="text-xl font-semibold mt-8 mb-4">10. Security</h2>
@@ -156,7 +157,7 @@ const Privacy = () => {
           <p>
             For any question about this policy or the processing of your data:<br />
             <strong>Email:</strong> jawed_tahir@yahoo.fr<br />
-            <strong>Form:</strong> <a href="https://javed.fr/contact.html" className="text-primary hover:underline">https://javed.fr/contact.html</a>
+            <strong>Form:</strong> <a href="https://javed.fr/contact.html" className="underline underline-offset-2 decoration-marker decoration-2 hover:decoration-ink">https://javed.fr/contact.html</a>
           </p>
         </div>
       </main>

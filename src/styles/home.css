@@ -1,0 +1,305 @@
+/* Page d'accueil (FR et EN) */
+
+.home-h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.9rem, 7vw, 5.7rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.home-h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+/* Ligne du hero qui apparaît mot par mot */
+.split-in .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em) rotate(2deg);
+  animation: wordIn 0.9s var(--ease-out) forwards;
+  animation-delay: calc(var(--i) * 70ms + 120ms);
+}
+
+@keyframes wordIn {
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Conversation ---------- */
+
+.chat {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  box-shadow: 0 40px 80px -40px rgba(29, 27, 22, 0.35);
+  overflow: hidden;
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.chat-body {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 26.5rem;
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  .chat-body {
+    min-height: 22rem;
+  }
+}
+
+.bubble {
+  max-width: 82%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 1.15rem;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  display: none;
+  transform-origin: bottom left;
+}
+
+.bubble.is-in {
+  display: block;
+  animation: bubbleIn 0.5s var(--ease-spring) both;
+}
+
+@keyframes bubbleIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+.bubble .who {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-bottom: 0.1rem;
+}
+
+.bubble.them {
+  align-self: flex-start;
+  background: var(--paper-deep);
+  color: var(--ink);
+  border-bottom-left-radius: 0.35rem;
+}
+
+.bubble.me {
+  align-self: flex-end;
+  background: var(--ink);
+  color: var(--paper-raised);
+  border-bottom-right-radius: 0.35rem;
+  transform-origin: bottom right;
+}
+
+.bubble.preview {
+  padding: 0.35rem;
+  width: 82%;
+}
+
+.preview-card {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  background: rgba(251, 248, 242, 0.08);
+  border-radius: 0.85rem;
+  padding: 0.6rem;
+}
+
+.typing {
+  align-self: flex-start;
+  display: none;
+  gap: 4px;
+  padding: 0.75rem 0.9rem;
+  border-radius: 1.15rem;
+  border-bottom-left-radius: 0.35rem;
+  background: var(--paper-deep);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.typing.is-on {
+  display: inline-flex;
+  opacity: 1;
+}
+
+.typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  animation: typingDot 1s infinite ease-in-out;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typingDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* ---------- Étapes ---------- */
+
+.step-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 4.5rem;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+
+/* ---------- Démonstration (fond encre) ---------- */
+
+.demo {
+  background: var(--ink);
+  color: var(--paper-raised);
+}
+
+.demo .eyebrow {
+  color: rgba(251, 248, 242, 0.55);
+}
+
+.demo svg text {
+  font-family: var(--font-display);
+}
+
+.demo .edge {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.demo .edge-tangle {
+  stroke: rgba(251, 248, 242, 0.55);
+  stroke-width: 1.6;
+  transition: opacity 0.8s ease, stroke 0.8s ease;
+}
+
+.demo.is-simple .edge-tangle {
+  opacity: 0.1;
+}
+
+.demo .edge-simple {
+  stroke: var(--marker);
+  stroke-width: 3.5;
+}
+
+.demo .amount-tag {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.6);
+  transition: opacity 0.4s ease, transform 0.5s var(--ease-spring);
+}
+
+.demo .amount-tag.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.demo-count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4rem, 10vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.demo-count .old {
+  position: relative;
+  color: rgba(251, 248, 242, 0.35);
+  transition: color 0.6s ease;
+}
+
+.demo-count .old::after {
+  content: "";
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  top: 52%;
+  height: 0.09em;
+  background: var(--marker);
+  transform: scaleX(0) rotate(-8deg);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.demo.is-simple .demo-count .old::after {
+  transform: scaleX(1) rotate(-8deg);
+}
+
+.demo-count .new {
+  display: inline-block;
+  color: var(--marker);
+  opacity: 0;
+  transform: translateY(0.25em);
+  transition: opacity 0.5s ease 0.3s, transform 0.7s var(--ease-spring) 0.3s;
+}
+
+.demo.is-simple .demo-count .new {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Affirmations ---------- */
+
+.claim {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 7.5vw, 5.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+/* ---------- Cas d'usage ---------- */
+
+.usecase img {
+  mix-blend-mode: multiply;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.usecase:hover img {
+  transform: scale(1.03) rotate(-0.6deg);
+}
+
+/* Liens en flèche */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.arrow-link svg {
+  transition: transform 0.35s var(--ease-spring);
+}
+
+.arrow-link:hover svg {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-in .w {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .bubble {
+    display: block;
+  }
+}
