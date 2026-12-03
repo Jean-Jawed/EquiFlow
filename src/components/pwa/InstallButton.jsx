@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { usePwaInstall, promptInstall } from '../../utils/pwaInstall';
+import { usePwaInstall, promptInstall, trackInstallClick } from '../../utils/pwaInstall';
 import Icon from '../ui/Icon';
 
 // Ligne « Installer l'application » du menu du groupe (masquée si déjà installée ou non supportée)
@@ -14,6 +14,7 @@ const InstallButton = ({ onDone }) => {
       promptInstall();
       onDone?.();
     } else if (state === 'ios') {
+      if (!showIosTip) trackInstallClick();
       setShowIosTip((prev) => !prev);
     }
   };

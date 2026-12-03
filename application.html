@@ -159,7 +159,7 @@
   </div>
 
   <script type="module">
-    import { registerServiceWorker, getInstallState, promptInstall } from '/src/utils/pwaInstall.js';
+    import { registerServiceWorker, getInstallState, promptInstall, trackInstallClick } from '/src/utils/pwaInstall.js';
 
     registerServiceWorker();
 
@@ -176,6 +176,7 @@
         promptInstall().then(renderInstallState);
       } else if (state === 'ios') {
         const tip = document.getElementById('install-ios-tip');
+        if (tip.style.display === 'none') trackInstallClick();
         tip.style.display = tip.style.display === 'none' ? 'block' : 'none';
       }
     });

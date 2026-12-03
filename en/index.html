@@ -396,7 +396,7 @@
     import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
     import { getRecentGroups, remove as removeRecentGroup } from '/src/utils/recentGroups.js';
     import { markGroupCreated } from '/src/utils/growth.js';
-    import { registerServiceWorker, getInstallState, promptInstall } from '/src/utils/pwaInstall.js';
+    import { registerServiceWorker, getInstallState, promptInstall, trackInstallClick } from '/src/utils/pwaInstall.js';
     import { initReveal, splitWords, initChat, initDemo, setYear } from '/src/home/landing.js';
 
     // --- Animations ---
@@ -504,6 +504,7 @@
         promptInstall().then(renderInstallButton);
       } else if (state === 'ios') {
         const tip = document.getElementById('install-ios-tip');
+        if (tip.style.display === 'none') trackInstallClick();
         tip.style.display = tip.style.display === 'none' ? 'block' : 'none';
       }
     });
